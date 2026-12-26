@@ -1,0 +1,4182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Al-Sagha & Al-Muizz Street Heritage Trail | مسار تراث الصاغة والمعز</title>
+  <meta name="description" content="An interactive bilingual architectural exhibition guide to the Al-Sagha & Al-Muizz Street Heritage Trail in Historic Cairo, Egypt." />
+
+  <!-- Editorial & Arabic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — Exhibition Slide Palette & Typography
+       ===================================================================== */
+    :root {
+      --bg-ivory: #fbf8f2;
+      --bg-card: #f2ede4;
+      --bg-strip: #ece6dc;
+      --bg-elevated: #fdfbf7;
+      --border-hairline: #d8cec0;
+      --border-strong: #c2b4a0;
+
+      --accent-maroon: #5a1e18;
+      --accent-maroon-soft: #753028;
+      --accent-maroon-tint: rgba(90, 30, 24, 0.08);
+      --accent-brass: #9c7a44;
+      --accent-brass-tint: rgba(156, 122, 68, 0.12);
+
+      --text-primary: #2c2420;
+      --text-secondary: #5a4e46;
+      --text-muted: #7e7166;
+
+      --font-serif-en: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans-en: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif-ar: "Amiri", Georgia, serif;
+      --font-sans-ar: "Cairo", "Segoe UI", Tahoma, sans-serif;
+
+      --font-serif: var(--font-serif-en);
+      --font-sans: var(--font-sans-en);
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --header-h: 52px;
+
+      /* Subtle 8-point Islamic geometric star pattern (very low opacity) */
+      --pattern-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%235a1e18' stroke-width='0.6' stroke-opacity='0.06'%3E%3Cpath d='M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    html[dir="rtl"] {
+      --font-serif: var(--font-serif-ar);
+      --font-sans: var(--font-sans-ar);
+    }
+
+    /* =====================================================================
+       2. RESET & BASE
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-ivory);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-ivory);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button, a {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button {
+      background: none;
+      border: none;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent-maroon);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding-inline: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 28px;
+      }
+    }
+
+    /* =====================================================================
+       3. COMPACT STICKY TOP BAR
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background-color: rgba(251, 248, 242, 0.96);
+      border-bottom: 1px solid var(--border-hairline);
+      background-image: var(--pattern-star);
+      background-size: 56px 56px;
+    }
+
+    .topbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--accent-maroon);
+      border-radius: var(--radius-sm);
+      color: var(--accent-maroon);
+      background-color: var(--bg-ivory);
+    }
+
+    .brand-text {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 0.875rem;
+    }
+
+    .brand-ar {
+      font-family: var(--font-serif-ar);
+      font-weight: 700;
+      color: var(--accent-maroon);
+      font-size: 0.98rem;
+    }
+
+    .brand-sep {
+      color: var(--border-strong);
+      font-weight: 300;
+    }
+
+    .brand-en {
+      font-family: var(--font-serif-en);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    @media (max-width: 420px) {
+      .brand-sep, .brand-en {
+        display: none;
+      }
+      html[dir="ltr"] .brand-en {
+        display: inline;
+      }
+      html[dir="ltr"] .brand-ar {
+        display: none;
+      }
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-elevated);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+      min-height: 32px;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent-maroon);
+      color: var(--accent-maroon);
+    }
+
+    /* =====================================================================
+       4. VIEWS & TRANSITIONS
+       ===================================================================== */
+    .view {
+      display: none;
+    }
+
+    .view.is-active {
+      display: block;
+      animation: fadeIn 0.26s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       5. ENTRY HEADER & BUTTONS
+       ===================================================================== */
+    .entry-header {
+      padding: 14px 0 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      background-image: var(--pattern-star);
+      background-size: 64px 64px;
+    }
+
+    .entry-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .entry-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .entry-tagline {
+      font-family: var(--font-serif);
+      font-size: clamp(1.22rem, 2.8vw, 1.55rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .entry-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 15px;
+      background-color: var(--accent-maroon);
+      color: #fbf8f2;
+      border: 1px solid var(--accent-maroon);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.2s, border-color 0.2s;
+      min-height: 38px;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-maroon-soft);
+      border-color: var(--accent-maroon-soft);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+      min-height: 38px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-maroon);
+      color: var(--accent-maroon);
+    }
+
+    /* =====================================================================
+       6. INTERACTIVE MAP VIEW
+       ===================================================================== */
+    .map-section {
+      padding: 14px 0 36px;
+    }
+
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .map-hint {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .hotspot-toggle-btn {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 3px 8px;
+      transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+    }
+
+    .hotspot-toggle-btn.is-on {
+      color: var(--accent-maroon);
+      border-color: var(--accent-maroon);
+      border-style: solid;
+      background-color: var(--accent-maroon-tint);
+    }
+
+    .map-frame {
+      position: relative;
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-strip);
+      overflow: hidden;
+    }
+
+    .map-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: #ece6dc;
+    }
+
+    .map-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .map-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #efe9df;
+      background-image: var(--pattern-star);
+      background-size: 52px 52px;
+      padding: 12px;
+    }
+
+    .map-fallback svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-fallback-label {
+      position: absolute;
+      bottom: 8px;
+      inset-inline-start: 10px;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      background-color: rgba(251, 248, 242, 0.9);
+      border: 1px solid var(--border-hairline);
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+    }
+
+    .hotspot-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hotspot {
+      position: absolute;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .hotspot-layer.is-debug .hotspot {
+      border: 1.5px dashed var(--accent-maroon);
+      background-color: rgba(90, 30, 24, 0.14);
+    }
+
+    .hotspot-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background-color: var(--bg-ivory);
+      border: 1.5px solid var(--zone-color, var(--accent-maroon));
+      box-shadow: 0 2px 6px rgba(44, 36, 32, 0.14);
+      transition: transform 0.18s, background-color 0.18s, color 0.18s;
+    }
+
+    .hotspot-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--zone-color, var(--accent-maroon));
+      color: #fbf8f2;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .hotspot-label {
+      display: none;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      padding-inline-end: 3px;
+    }
+
+    @media (min-width: 680px) {
+      .hotspot-label {
+        display: inline;
+      }
+    }
+
+    .hotspot:hover .hotspot-pin,
+    .hotspot.is-selected .hotspot-pin {
+      transform: scale(1.08);
+      background-color: var(--zone-color, var(--accent-maroon));
+    }
+
+    .hotspot:hover .hotspot-dot,
+    .hotspot.is-selected .hotspot-dot {
+      background-color: #fbf8f2;
+      color: var(--zone-color, var(--accent-maroon));
+    }
+
+    .hotspot:hover .hotspot-label,
+    .hotspot.is-selected .hotspot-label {
+      color: #fbf8f2;
+    }
+
+    .hotspot-debug-readout {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 12px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .hotspot-debug-readout.is-visible {
+      display: block;
+    }
+
+    /* Horizontal Zone Pill Strip */
+    .zone-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 12px 0 8px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .zone-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .zone-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      color: var(--text-primary);
+      transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+      min-height: 36px;
+    }
+
+    .zone-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--zone-color, var(--accent-maroon));
+    }
+
+    .zone-pill-num {
+      font-weight: 700;
+      color: var(--accent-maroon);
+      font-size: 0.74rem;
+    }
+
+    .zone-pill-check {
+      font-size: 0.7rem;
+      color: var(--accent-brass);
+      font-weight: 700;
+    }
+
+    .zone-pill.is-selected {
+      background-color: var(--accent-maroon);
+      border-color: var(--accent-maroon);
+      color: #fbf8f2;
+    }
+
+    .zone-pill.is-selected .zone-pill-num,
+    .zone-pill.is-selected .zone-pill-check {
+      color: #ecd4a8;
+    }
+
+    .zone-pill.is-selected .zone-pill-dot {
+      background-color: #fbf8f2;
+    }
+
+    /* Route Progress Tracker */
+    .progress-tracker {
+      margin-top: 8px;
+      padding: 12px 14px;
+      background-color: var(--bg-strip);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .progress-bar-track {
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b89860 0%, #8f5c39 48%, #5a1e18 100%);
+    }
+
+    html[dir="rtl"] .progress-bar-track {
+      background: linear-gradient(270deg, #b89860 0%, #8f5c39 48%, #5a1e18 100%);
+    }
+
+    .progress-stops {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       6B. EL-SAGHA STAMP PASSPORT (Map Strip + Zone "Spot & Stamp" Card)
+       ===================================================================== */
+    .passport-strip {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-image: var(--pattern-star);
+      background-size: 56px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .passport-strip {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .passport-head {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .passport-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .passport-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-maroon);
+    }
+
+    .passport-counter {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-maroon);
+      background-color: var(--accent-brass-tint);
+      border: 1px solid var(--accent-brass);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .passport-prompt {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .stamp-slots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .stamp-slot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--border-strong);
+      background-color: var(--bg-ivory);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      transition: transform 0.18s, border-color 0.2s, background-color 0.2s, color 0.2s;
+    }
+
+    .stamp-slot:hover {
+      border-color: var(--accent-maroon);
+      color: var(--accent-maroon);
+      transform: translateY(-1px);
+    }
+
+    .stamp-slot.is-stamped {
+      background-color: var(--accent-maroon);
+      border: 1.5px solid var(--accent-brass);
+      color: #fbf8f2;
+      box-shadow: inset 0 0 0 2px rgba(251, 248, 242, 0.22);
+    }
+
+    /* Points Pill in Top Bar */
+    .points-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border: 1px solid var(--accent-brass);
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-brass-tint);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-maroon);
+      min-height: 32px;
+      transition: background-color 0.18s, border-color 0.18s;
+    }
+
+    .points-pill:hover {
+      background-color: var(--accent-maroon);
+      border-color: var(--accent-maroon);
+      color: #fbf8f2;
+    }
+
+    /* Passport Hunt: Snap & Earn Photo Collectibles */
+    .hunt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .hunt-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hunt-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .hunt-card {
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hunt-card.is-collected {
+      border-color: var(--accent-maroon);
+    }
+
+    .hunt-thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-strip);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hunt-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hunt-seal {
+      position: absolute;
+      top: 8px;
+      inset-inline-end: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--accent-maroon);
+      border: 1px solid var(--accent-brass);
+      color: #fbf8f2;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .hunt-body {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .hunt-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hunt-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .hunt-pts {
+      flex-shrink: 0;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-brass-tint);
+      border: 1px solid var(--accent-brass);
+      color: var(--accent-maroon);
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hunt-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hunt-upload-label {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border: 1px solid var(--accent-maroon);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card);
+      color: var(--accent-maroon);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s, color 0.18s;
+      min-height: 34px;
+    }
+
+    .hunt-upload-label:hover {
+      background-color: var(--accent-maroon);
+      color: #fbf8f2;
+    }
+
+    .hunt-remove-btn {
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-ivory);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      min-height: 34px;
+    }
+
+    .hunt-remove-btn:hover {
+      border-color: var(--accent-maroon);
+      color: var(--accent-maroon);
+    }
+
+    /* Rewards Shop View (#rewards) */
+    .rewards-view {
+      padding: 20px 0 48px;
+    }
+
+    .rewards-balance-card {
+      padding: 18px 20px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--accent-brass);
+      border-radius: var(--radius-md);
+      background-image: var(--pattern-star);
+      background-size: 56px 56px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .rewards-balance-num {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 2.3rem);
+      font-weight: 700;
+      color: var(--accent-maroon);
+      line-height: 1.1;
+    }
+
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .rewards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .reward-card {
+      padding: 16px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .reward-title {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .reward-cost {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-brass);
+      background-color: var(--accent-brass-tint);
+      color: var(--accent-maroon);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .reward-btn {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-maroon);
+      background-color: var(--accent-maroon);
+      color: #fbf8f2;
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-height: 38px;
+      transition: background-color 0.18s;
+    }
+
+    .reward-btn:hover:not(:disabled) {
+      background-color: var(--accent-maroon-soft);
+    }
+
+    .reward-btn:disabled {
+      background-color: var(--bg-strip);
+      border-color: var(--border-strong);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    .voucher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .voucher-item {
+      padding: 12px 14px;
+      background-color: var(--bg-ivory);
+      border: 1.5px dashed var(--accent-maroon);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .voucher-code {
+      font-family: monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-maroon);
+      background-color: var(--accent-brass-tint);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Live Now Day / Evening Mode Toggle & Status */
+    .day-night-pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .dn-btn {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .dn-btn.is-active {
+      background-color: var(--accent-maroon);
+      color: #fbf8f2;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #9c7a44;
+      margin-inline-end: 5px;
+      vertical-align: middle;
+    }
+
+    .live-status-bar {
+      margin: 0 0 10px;
+      padding: 8px 12px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .map-frame.is-evening {
+      border-color: var(--accent-brass);
+      box-shadow: 0 0 0 2px rgba(156, 122, 68, 0.22);
+    }
+
+    .hotspot.is-time-highlight .hotspot-pin {
+      box-shadow: 0 0 0 3px rgba(156, 122, 68, 0.45), 0 2px 6px rgba(44, 36, 32, 0.16);
+    }
+
+    /* Reward Card 16:10 Image Slot */
+    .reward-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-strip);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .reward-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Postcard Collage Screen (#postcard) */
+    .postcard-view {
+      padding: 20px 0 48px;
+    }
+
+    .postcard-canvas-wrap {
+      max-width: 540px;
+      margin: 14px auto;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-ivory);
+    }
+
+    .postcard-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .postcard-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    /* Artisan & Zone Video Card */
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background-color: var(--bg-strip);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Zone Detail: Spot & Stamp Card */
+    .spot-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--accent-brass);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background-image: var(--pattern-star);
+      background-size: 52px 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spot-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-brass);
+    }
+
+    html[dir="rtl"] .spot-eyebrow {
+      letter-spacing: 0;
+    }
+
+    .spot-text {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .spot-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--accent-maroon);
+      background-color: var(--bg-ivory);
+      color: var(--accent-maroon);
+      font-size: 0.82rem;
+      font-weight: 600;
+      min-height: 38px;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .spot-btn:hover {
+      background-color: var(--accent-maroon-tint);
+    }
+
+    .spot-btn.is-stamped {
+      background-color: var(--accent-maroon);
+      border-color: var(--accent-brass);
+      color: #fbf8f2;
+    }
+
+    /* =====================================================================
+       6C. 15-SECOND AUDIO STORY BAR (Zone Detail Header)
+       ===================================================================== */
+    .audio-bar {
+      margin-top: 10px;
+      padding: 9px 12px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .audio-play-btn {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid var(--accent-maroon);
+      background-color: var(--bg-ivory);
+      color: var(--accent-maroon);
+      display: grid;
+      place-items: center;
+      transition: background-color 0.18s, color 0.18s;
+    }
+
+    .audio-play-btn:hover:not(:disabled) {
+      background-color: var(--accent-maroon);
+      color: #fbf8f2;
+    }
+
+    .audio-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .audio-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .audio-duration {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .audio-track {
+      height: 4px;
+      width: 100%;
+      border-radius: 999px;
+      background-color: var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .audio-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent-maroon);
+      transition: width 0.12s linear;
+    }
+
+    .audio-status {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .audio-status code {
+      font-size: 0.68rem;
+      color: var(--accent-maroon);
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-hairline);
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+
+    /* Missing Stamps Pills in Zone 7 */
+    .missing-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+
+    .missing-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px dashed var(--accent-maroon);
+      background-color: var(--bg-ivory);
+      color: var(--accent-maroon);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .missing-pill:hover {
+      background-color: var(--accent-maroon-tint);
+      border-style: solid;
+    }
+
+    /* Trail Complete — Craft Explorer Certificate */
+    .explorer-badge {
+      padding: 24px 20px;
+      background-color: var(--bg-ivory);
+      border: 2px solid var(--accent-maroon);
+      border-radius: var(--radius-md);
+      outline: 1.5px solid var(--accent-brass);
+      outline-offset: -7px;
+      text-align: center;
+      background-image: var(--pattern-star);
+      background-size: 52px 52px;
+    }
+
+    .explorer-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-brass);
+      margin-bottom: 6px;
+    }
+
+    html[dir="rtl"] .explorer-eyebrow {
+      letter-spacing: 0;
+    }
+
+    .explorer-badge h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 3vw, 1.75rem);
+      color: var(--accent-maroon);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .explorer-ar {
+      font-family: var(--font-serif-ar);
+      font-size: 1.18rem;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .explorer-note {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      max-width: 50ch;
+      margin: 0 auto 14px;
+      line-height: 1.55;
+    }
+
+    /* Show a Local Phrase Cards & Overlay */
+    .phrase-section-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent-maroon);
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .phrase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .phrase-card {
+      text-align: start;
+      padding: 10px 12px;
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.18s, background-color 0.18s;
+    }
+
+    .phrase-card:hover {
+      border-color: var(--accent-maroon);
+      background-color: var(--bg-card);
+    }
+
+    .phrase-en {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .phrase-ar {
+      font-family: var(--font-serif-ar);
+      font-size: 1.05rem;
+      color: var(--accent-maroon);
+      font-weight: 700;
+    }
+
+    .phrase-phonetic {
+      font-size: 0.72rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .phrase-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-color: rgba(44, 36, 32, 0.55);
+    }
+
+    .phrase-modal.is-open {
+      display: flex;
+    }
+
+    .phrase-modal-card {
+      width: min(440px, 100%);
+      background-color: var(--bg-ivory);
+      border: 2px solid var(--accent-maroon);
+      border-radius: var(--radius-md);
+      padding: 26px 22px 22px;
+      text-align: center;
+      background-image: var(--pattern-star);
+      background-size: 56px 56px;
+    }
+
+    .phrase-modal-ar {
+      font-family: var(--font-serif-ar);
+      font-size: clamp(1.9rem, 7vw, 2.5rem);
+      font-weight: 700;
+      color: var(--accent-maroon);
+      line-height: 1.35;
+      margin-bottom: 10px;
+      direction: rtl;
+    }
+
+    .phrase-modal-en {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .phrase-modal-phonetic {
+      font-size: 0.86rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-maroon);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    html[dir="rtl"] .section-eyebrow {
+      letter-spacing: 0;
+    }
+
+    .section-eyebrow::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-hairline);
+    }
+
+    /* =====================================================================
+       7. ZONE PREVIEW SHEET (Bottom Sheet on Mobile, Floating Card on Desktop)
+       ===================================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(44, 36, 32, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .sheet-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .preview-sheet {
+      position: fixed;
+      z-index: 55;
+      inset-inline: 0;
+      bottom: 0;
+      background-color: var(--bg-ivory);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 14px 14px 0 0;
+      padding: 16px 18px 20px;
+      transform: translateY(104%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .preview-sheet.is-open {
+      transform: translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      .preview-sheet {
+        inset-inline: auto;
+        inset-inline-end: 24px;
+        bottom: 24px;
+        width: 390px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+      }
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 3px;
+      border-radius: 999px;
+      background-color: var(--border-strong);
+      margin: 0 auto 12px;
+    }
+
+    @media (min-width: 768px) {
+      .sheet-handle {
+        display: none;
+      }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sheet-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .sheet-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .sheet-num {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-maroon);
+    }
+
+    html[dir="rtl"] .sheet-num {
+      letter-spacing: 0;
+    }
+
+    .sheet-time-badge {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+    }
+
+    .sheet-title {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .sheet-role {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .sheet-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sheet-actions .btn-primary {
+      flex: 1;
+    }
+
+    .icon-close {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .icon-close:hover {
+      border-color: var(--accent-maroon);
+      color: var(--accent-maroon);
+    }
+
+    /* =====================================================================
+       8. DEDICATED ZONE DETAIL VIEW
+       ===================================================================== */
+    .detail-view {
+      padding-bottom: 84px;
+    }
+
+    .detail-header {
+      padding: 18px 0 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      background-image: var(--pattern-star);
+      background-size: 64px 64px;
+    }
+
+    .detail-top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--accent-maroon);
+      font-weight: 500;
+      padding: 4px 0;
+    }
+
+    .zone-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .zone-num-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border: 1px solid var(--accent-maroon);
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-maroon);
+      color: #fbf8f2;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .zone-tag-badge {
+      padding: 3px 9px;
+      border: 1px solid var(--accent-brass);
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-brass-tint);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .detail-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 4vw, 2.35rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .detail-title-alt {
+      font-family: var(--font-serif-ar);
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    html[dir="rtl"] .detail-title-alt {
+      font-family: var(--font-serif-en);
+    }
+
+    .detail-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      max-width: 68ch;
+    }
+
+    /* Sand-beige Role | Focus Bar matching exhibition slide layout */
+    .role-bar {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 0.8rem;
+      color: var(--text-primary);
+    }
+
+    .role-bar-item strong {
+      color: var(--accent-maroon);
+      font-weight: 600;
+      margin-inline-end: 4px;
+    }
+
+    .role-bar-sep {
+      color: var(--border-strong);
+    }
+
+    .detail-body {
+      padding: 20px 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Photo Showcase Slot */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .photo-grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .photo-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .photo-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .photo-frame {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-strip);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      color: var(--text-muted);
+      background-image: var(--pattern-star);
+      background-size: 48px 48px;
+    }
+
+    .photo-fallback code {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      color: var(--accent-maroon);
+    }
+
+    .photo-caption {
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    /* 4-Card Feature Row */
+    .feature-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .feature-row {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .feature-card {
+      padding: 14px 12px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feature-icon {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      color: var(--accent-maroon);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-ivory);
+    }
+
+    .feature-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .feature-sub {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    /* Editorial Module Box */
+    .module-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .module-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    /* Zone 1 Experience Gradient Strip */
+    .gradient-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .gradient-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .grad-step {
+      padding: 10px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-ivory);
+      font-size: 0.76rem;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .grad-step-num {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent-brass);
+    }
+
+    .grad-step:last-child .grad-step-num {
+      color: var(--accent-maroon);
+    }
+
+    .grad-axis {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      padding-top: 6px;
+      border-top: 2px solid transparent;
+      border-image: linear-gradient(90deg, #b89860, #5a1e18) 1;
+    }
+
+    html[dir="rtl"] .grad-axis {
+      border-image: linear-gradient(270deg, #b89860, #5a1e18) 1;
+    }
+
+    /* Zone 2 Interactive Evening Time-Lapse Bar */
+    .timelapse-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .timelapse-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .tl-tab {
+      padding: 9px 10px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-ivory);
+      text-align: start;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .tl-tab-time {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-brass);
+    }
+
+    .tl-tab-name {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .tl-tab.is-active {
+      background-color: var(--accent-maroon);
+      border-color: var(--accent-maroon);
+      color: #fbf8f2;
+    }
+
+    .tl-tab.is-active .tl-tab-time {
+      color: #ecd4a8;
+    }
+
+    .tl-panel {
+      padding: 13px 14px;
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* Zone 5 Operational Fixes & Typology Toggle */
+    .fixes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .fixes-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .fix-card {
+      padding: 13px;
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .fix-card h4 {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-maroon);
+      margin-bottom: 4px;
+    }
+
+    .fix-card p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .segmented-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-strip);
+      padding: 3px;
+      gap: 3px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .seg-btn.is-active {
+      background-color: var(--accent-maroon);
+      color: #fbf8f2;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      list-style: none;
+    }
+
+    @media (min-width: 640px) {
+      .checklist-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .checklist-grid li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      color: var(--text-primary);
+    }
+
+    .check-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-maroon);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .rhythm-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .rhythm-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .rhythm-item {
+      padding: 10px 12px;
+      background-color: var(--bg-ivory);
+      border-inline-start: 3px solid var(--accent-brass);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      border-inline-end: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .rhythm-item:last-child {
+      border-inline-start-color: var(--accent-maroon);
+    }
+
+    .rhythm-time {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-maroon);
+    }
+
+    .rhythm-label {
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    /* Sticky Detail Step Footer */
+    .detail-footer {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 35;
+      background-color: rgba(251, 248, 242, 0.97);
+      border-top: 1px solid var(--border-hairline);
+      padding: 10px 14px;
+    }
+
+    .detail-footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      min-height: 36px;
+    }
+
+    .step-btn:hover:not(:disabled) {
+      border-color: var(--accent-maroon);
+      color: var(--accent-maroon);
+    }
+
+    .step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .step-btn.is-primary {
+      background-color: var(--accent-maroon);
+      border-color: var(--accent-maroon);
+      color: #fbf8f2;
+    }
+
+    /* =====================================================================
+       9. PRACTICAL TRAIL INFO DRAWER
+       ===================================================================== */
+    .info-drawer {
+      position: fixed;
+      z-index: 60;
+      top: 0;
+      bottom: 0;
+      inset-inline-end: 0;
+      width: min(380px, 92vw);
+      background-color: var(--bg-ivory);
+      border-inline-start: 1px solid var(--border-strong);
+      transform: translateX(102%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    html[dir="rtl"] .info-drawer {
+      transform: translateX(-102%);
+    }
+
+    .info-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-image: var(--pattern-star);
+      background-size: 48px 48px;
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-maroon);
+    }
+
+    .drawer-body {
+      padding: 16px 18px 28px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-item {
+      padding: 12px 13px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .info-item h4 {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-maroon);
+      margin-bottom: 4px;
+    }
+
+    .info-item p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Completion Card (Zone 7) */
+    .completion-box {
+      padding: 18px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--accent-maroon);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .completion-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--accent-maroon);
+      margin-bottom: 4px;
+    }
+
+    .completion-box p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    /* Footer Colophon */
+    .colophon {
+      padding: 18px 0 30px;
+      border-top: 1px solid var(--border-hairline);
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       COMPACT STICKY TOP BAR
+       ===================================================================== -->
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <a href="#map" class="brand" id="brandHome" aria-label="Al-Sagha Trail Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/>
+            <circle cx="12" cy="11" r="2.2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-ar">منطقة الصاغة</span>
+          <span class="brand-sep">|</span>
+          <span class="brand-en">Al-Sagha Trail</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" class="points-pill" id="topPointsBtn" aria-label="Open Rewards Shop">
+          <span>★</span>
+          <span id="topPointsLabel">0 pts</span>
+        </button>
+
+        <button type="button" class="pill-btn" id="infoBtn" aria-controls="infoDrawer" aria-expanded="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5M12 8h.01"/>
+          </svg>
+          <span data-i18n="trailInfo">Trail Info</span>
+        </button>
+
+        <button type="button" class="pill-btn" id="langToggle" aria-label="Switch language">
+          <span id="langLabel">عربي</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       VIEW 1: MAP VIEW (DEFAULT)
+       ===================================================================== -->
+  <main id="mapView" class="view is-active">
+    <!-- Quick Entry Header -->
+    <section class="entry-header">
+      <div class="container entry-row">
+        <div>
+          <h1 class="entry-tagline" data-i18n="heroTitle">Al-Muizz Street to Historic Craft Courtyards — 7 Curated Zones</h1>
+          <p class="entry-sub" data-i18n="heroSub">Historic Cairo, Egypt · Interactive Architectural Walking Guide</p>
+        </div>
+        <button type="button" class="btn-primary" id="startJourneyBtn">
+          <span data-i18n="startJourney">Start Guided Journey (Zone 1 → 7)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive Map Section -->
+    <section class="map-section">
+      <div class="container">
+        <div class="map-toolbar">
+          <div class="map-hint">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/>
+              <circle cx="12" cy="11" r="2"/>
+            </svg>
+            <span data-i18n="mapHint">Tap any pin on the map or a zone pill below</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div class="day-night-pill" role="group" aria-label="Day or Evening mode">
+              <button type="button" class="dn-btn" id="modeDayBtn" data-i18n="dayMode">Day</button>
+              <button type="button" class="dn-btn" id="modeEveningBtn" data-i18n="eveningMode">Evening</button>
+            </div>
+            <!-- Optional helper toggle to tune MAP_HOTSPOTS once main_map.jpg is added -->
+            <button type="button" class="hotspot-toggle-btn" id="debugToggle" title="Toggle coordinate boxes">
+              <span data-i18n="adjustHotspots">Adjust Hotspots</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="live-status-bar" id="liveStatusBar"></div>
+
+        <div class="map-frame" id="mapFrame">
+          <div class="map-inner">
+            <img
+              src="main_map.jpg"
+              alt="Al-Sagha and Al-Muizz Street Heritage Trail Map"
+              class="map-image"
+              id="mapImage"
+              onerror="this.style.display='none'; document.getElementById('mapFallback').style.display='flex';"
+            />
+
+            <!-- Clean labeled fallback SVG shown when main_map.jpg isn't loaded yet -->
+            <div class="map-fallback" id="mapFallback" style="display:none;">
+              <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <g fill="#e6ddd0" stroke="#cfc2ae" stroke-width="1">
+                  <rect x="40" y="40" width="160" height="140" rx="4"/>
+                  <rect x="230" y="40" width="190" height="110" rx="4"/>
+                  <rect x="455" y="40" width="145" height="140" rx="4"/>
+                  <rect x="630" y="40" width="130" height="185" rx="4"/>
+                  <rect x="40" y="235" width="150" height="225" rx="4"/>
+                  <rect x="225" y="290" width="215" height="170" rx="4"/>
+                  <rect x="470" y="260" width="150" height="200" rx="4"/>
+                  <rect x="645" y="270" width="115" height="190" rx="4"/>
+                </g>
+                <text x="68" y="212" font-family="Georgia, serif" font-size="13" fill="#7e7166" letter-spacing="1.5">AL-MUIZZ STREET</text>
+                <path
+                  d="M 118 395 L 118 265 C 118 215, 200 210, 268 210 L 368 210 C 415 210, 425 235, 425 280 L 425 320 C 425 355, 505 355, 540 320 L 580 220 C 595 190, 625 180, 665 180 L 700 180"
+                  fill="none"
+                  stroke="#5a1e18"
+                  stroke-width="3.5"
+                  stroke-dasharray="7 5"
+                  stroke-linecap="round"
+                />
+                <text x="92" y="425" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#5a1e18">START</text>
+                <text x="684" y="154" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#5a1e18">END</text>
+              </svg>
+              <div class="map-fallback-label">Placeholder preview — drop <code>main_map.jpg</code> in root folder</div>
+            </div>
+
+            <!-- Interactive Hotspots injected from MAP_HOTSPOTS array -->
+            <div class="hotspot-layer" id="hotspotLayer" aria-label="Interactive trail zones"></div>
+          </div>
+        </div>
+
+        <div class="hotspot-debug-readout" id="debugReadout">
+          <strong>Adjust Hotspots Mode:</strong> Tap any hotspot box to inspect its percentage coordinates inside <code>MAP_HOTSPOTS</code> in the script tag.
+        </div>
+
+        <!-- Horizontal Zone Pill Strip (01–07) -->
+        <nav class="zone-strip" id="zoneStrip" aria-label="Trail zones 1 to 7"></nav>
+
+        <!-- Route Progress Tracker -->
+        <div class="progress-tracker" aria-label="Route progress gradient">
+          <div class="progress-labels">
+            <span data-i18n="progressStart">Start: Zone 1 (Calm / Public)</span>
+            <span id="exploredCounter">0/7 Explored</span>
+            <span data-i18n="progressEnd">End: Zone 7 (Active / Craft)</span>
+          </div>
+          <div class="progress-bar-track" aria-hidden="true"></div>
+          <div class="progress-stops" aria-hidden="true">
+            <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span>
+          </div>
+        </div>
+
+        <!-- El-Sagha Photo Passport Summary Bar -->
+        <section class="passport-strip" aria-label="El-Sagha Photo Passport">
+          <div class="passport-head">
+            <div class="passport-title-row">
+              <h2 class="passport-title" data-i18n="passportTitle">El-Sagha Photo Passport</h2>
+              <span class="passport-counter" id="stampCounter">0 / 17 Found</span>
+              <span class="passport-counter" id="pointsSummaryBadge">0 / 350 pts</span>
+            </div>
+            <p class="passport-prompt" data-i18n="passportPrompt">Snap &amp; upload architectural and craft photos inside each zone to earn points for Zone 7 rewards.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="openPostcardBtn">
+              <span data-i18n="myPostcard">My Postcard</span>
+            </button>
+            <button type="button" class="btn-primary" id="openRewardsBtn">
+              <span data-i18n="openRewards">Open Rewards Shop →</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <div class="container">
+        <span data-i18n="colophon">Al-Sagha & Al-Muizz Street Heritage Trail · Historic Cairo, Egypt</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       VIEW 2: DEDICATED ZONE DETAIL VIEW
+       ===================================================================== -->
+  <article id="detailView" class="view detail-view" aria-live="polite"></article>
+
+  <!-- =====================================================================
+       VIEW 3: ZONE 7 REWARDS SHOP (#rewards)
+       ===================================================================== -->
+  <section id="rewardsView" class="view rewards-view" aria-live="polite"></section>
+
+  <!-- =====================================================================
+       VIEW 4: MY POSTCARD COLLAGE (#postcard)
+       ===================================================================== -->
+  <section id="postcardView" class="view postcard-view" aria-live="polite"></section>
+
+  <!-- =====================================================================
+       ZONE PREVIEW SHEET (Bottom Sheet on Mobile, Floating Card on Desktop)
+       ===================================================================== -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <aside class="preview-sheet" id="previewSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-meta">
+          <span class="sheet-dot" id="sheetDot"></span>
+          <span class="sheet-num" id="sheetNum">ZONE 01</span>
+          <span class="sheet-time-badge" id="sheetBadge">Day &amp; Evening</span>
+        </div>
+        <h2 class="sheet-title" id="sheetTitle">Gemstones Shops</h2>
+      </div>
+      <button type="button" class="icon-close" id="closeSheetBtn" aria-label="Close preview">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <p class="sheet-role" id="sheetRole">Precious Stones &amp; Jewelry Trading Hub</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn-primary" id="sheetExploreBtn">
+        <span data-i18n="exploreZone">Explore Zone →</span>
+      </button>
+      <button type="button" class="btn-secondary" id="sheetNextBtn">
+        <span data-i18n="nextStop">Next Stop</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       PRACTICAL TRAIL INFO DRAWER
+       ===================================================================== -->
+  <div class="sheet-backdrop" id="drawerBackdrop"></div>
+  <aside class="info-drawer" id="infoDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="drawerTitle" data-i18n="infoTitle">Practical Trail Info</h2>
+      <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="Close trail info">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Large-Type Phrase Display Overlay ("Show a Local") -->
+  <div class="phrase-modal" id="phraseModal" role="dialog" aria-modal="true" aria-label="Phrase card">
+    <div class="phrase-modal-card">
+      <div class="phrase-modal-ar" id="phraseModalAr"></div>
+      <div class="phrase-modal-en" id="phraseModalEn"></div>
+      <div class="phrase-modal-phonetic" id="phraseModalPhonetic"></div>
+      <button type="button" class="btn-secondary" id="closePhraseModal" data-i18n="closePhrase">Close</button>
+    </div>
+  </div>
+
+  <!-- Redemption Voucher Modal -->
+  <div class="phrase-modal" id="voucherModal" role="dialog" aria-modal="true" aria-label="Redemption Voucher">
+    <div class="phrase-modal-card">
+      <div class="explorer-eyebrow" id="voucherEyebrow">REDEMPTION VOUCHER</div>
+      <div class="phrase-modal-en" id="voucherItemName" style="font-size:1.15rem; margin-bottom:8px;"></div>
+      <div class="voucher-code" id="voucherCodeDisplay" style="display:inline-block; font-size:1.35rem; margin-bottom:8px;"></div>
+      <div class="phrase-modal-phonetic" id="voucherTime" style="margin-bottom:10px;"></div>
+      <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:16px;" id="voucherNote"></p>
+      <button type="button" class="btn-primary" id="closeVoucherModal" data-i18n="closePhrase">Close</button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION DATA & VANILLA JS CONTROLLER
+       ===================================================================== -->
+  <script>
+    /* =====================================================================
+       1. MAP_HOTSPOTS
+       Percentage-based coordinates relative to the map image wrapper
+       (`main_map.jpg`). Tune `top`, `left`, `width`, `height` once your
+       final `main_map.jpg` is placed in the same directory.
+       Toggle "Adjust Hotspots" in the top-right corner of the map to inspect.
+       ===================================================================== */
+    const MAP_HOTSPOTS = [
+      { id: 1, top: 68, left: 10, width: 10, height: 14, color: "#9c7a44" },
+      { id: 2, top: 44, left: 13, width: 10, height: 14, color: "#8a5a36" },
+      { id: 3, top: 35, left: 29, width: 10, height: 14, color: "#7c462e" },
+      { id: 4, top: 40, left: 46, width: 10, height: 14, color: "#713825" },
+      { id: 5, top: 58, left: 58, width: 10, height: 14, color: "#64281d" },
+      { id: 6, top: 34, left: 70, width: 10, height: 14, color: "#5e221a" },
+      { id: 7, top: 28, left: 82, width: 10, height: 14, color: "#5a1e18" }
+    ];
+
+    /* =====================================================================
+       2. UI LABELS (EN / AR)
+       ===================================================================== */
+    const UI_STRINGS = {
+      en: {
+        trailInfo: "Trail Info",
+        langBtn: "عربي",
+        heroTitle: "Al-Muizz Street to Historic Craft Courtyards — 7 Curated Zones",
+        heroSub: "Historic Cairo, Egypt · Interactive Architectural Walking Guide",
+        startJourney: "Start Guided Journey (Zone 1 → 7)",
+        mapHint: "Tap any pin on the map or a zone pill below",
+        adjustHotspots: "Adjust Hotspots",
+        progressStart: "Start: Zone 1 (Calm / Public)",
+        progressEnd: "End: Zone 7 (Active / Craft)",
+        exploreZone: "Explore Zone →",
+        nextStop: "Next Stop",
+        backToMap: "Back to Map",
+        prevZone: "← Previous Zone",
+        nextZone: "Next Zone →",
+        roleLabel: "Role",
+        focusLabel: "Focus",
+        infoTitle: "Practical Trail Info",
+        colophon: "Al-Sagha & Al-Muizz Street Heritage Trail · Historic Cairo, Egypt",
+        exploredLabel: (n) => `${n}/7 Explored`,
+        zoneLabel: (n) => `ZONE 0${n}`,
+        passportTitle: "El-Sagha Photo Passport",
+        passportPrompt: "Snap & upload architectural and craft photos inside each zone to earn points for Zone 7 rewards.",
+        openRewards: "Open Rewards Shop →",
+        myPostcard: "My Postcard",
+        dayMode: "Day",
+        eveningMode: "Evening",
+        liveNow: "Live Now",
+        postcardTitle: "My Heritage Trail Postcard",
+        postcardSub: "Save or share your personalized 1080×1350 exhibition collage from Historic Cairo.",
+        downloadPostcard: "Download Postcard (PNG)",
+        videoMissing: (src) => `Video coming soon — drop ${src} to enable`,
+        stampsCountLabel: (n) => `${n} / 17 Found`,
+        pointsTotalLabel: (n) => `${n} / 350 pts`,
+        huntEyebrow: "PASSPORT HUNT: SNAP & EARN POINTS",
+        uploadPhoto: "Upload Photo",
+        retakePhoto: "Retake",
+        removePhoto: "Remove",
+        collectedSeal: "✓ Collected",
+        rewardsTitle: "Zone 7 Souvenir & Craft Shop",
+        rewardsSub: "Redeem your Photo Passport points at the Activity Courtyard desk.",
+        availablePoints: "Available Points",
+        redeemBtn: "Redeem at Zone 7",
+        needMorePts: (n) => `Need ${n} more pts`,
+        myVouchers: "Your Redeemed Vouchers",
+        voucherNote: "Show this code at the Zone 7 Activity Courtyard desk to collect your reward.",
+        spotBtnIdle: "I Spotted It — Collect Stamp",
+        spotBtnDone: "✓ Stamp Collected",
+        missingZonesNote: "Collect the remaining zone stamps to unlock your Craft Explorer badge:",
+        audioTitle: "Listen: 15-Sec Zone Story",
+        audioMissing: (src) => `Audio guide coming soon — drop ${src} to enable`,
+        phrasesTitle: "Show a Local — Quick Phrases",
+        phrasesHint: "Tap any phrase to display it large for a shopkeeper or artisan.",
+        closePhrase: "Close",
+        quickPhrases: [
+          { en: "Where is the craft courtyard?", ar: "فين ساحة الحِرف؟", phonetic: "Fein sahet el-heraf?" },
+          { en: "Can I take a photo?", ar: "ممكن أصوّر؟", phonetic: "Momken asawar?" },
+          { en: "Where is Al-Muizz Street entrance?", ar: "فين مدخل شارع المعز؟", phonetic: "Fein madkhal share' el-Muizz?" },
+          { en: "Thank you, your work is beautiful!", ar: "شكرًا، شغلكم جميل جدًا!", phonetic: "Shukran, shoghlokom gameel geddan!" }
+        ],
+        trailInfoItems: [
+          { title: "Pedestrian Right-of-Way", body: "Please keep the central corridor clear at all times for pedestrians and emergency access. Seating and retail displays remain along building edges." },
+          { title: "Off-Peak Hand-Cart Deliveries", body: "To protect the calm streetscape, workshop supplies are delivered via timed manual hand-carts between 07:00 and 09:00 AM before peak visiting hours." },
+          { title: "Photography & Workshop Etiquette", body: "Ask permission before photographing artisans at work. Use glazed viewing windows in Zone 5 rather than stepping inside active production floors." },
+          { title: "Evening Atmosphere Timings", body: "Zones 1–2 and 4 come alive past sunset with warm 2700K–3000K brass lanterns, dining edges, and tea hospitality until midnight." },
+          { title: "Recommended Starting Point", body: "Begin at Zone 1 (Gemstones Shops) off Al-Muizz Street to experience the gradual shift from calm public entry to active heritage craft." }
+        ]
+      },
+      ar: {
+        trailInfo: "معلومات المسار",
+        langBtn: "EN",
+        heroTitle: "من شارع المعز إلى أفنية الحِرف التراثية — ٧ مناطق منسّقة",
+        heroSub: "القاهرة التاريخية، مصر · دليل معماري تفاعلي للمشي",
+        startJourney: "ابدأ الرحلة الإرشادية (منطقة ١ ← ٧)",
+        mapHint: "اضغط على أي علامة على الخريطة أو شريط المناطق بالأسفل",
+        adjustHotspots: "ضبط النقاط",
+        progressStart: "البداية: منطقة ١ (هادئ / عام)",
+        progressEnd: "النهاية: منطقة ٧ (نشط / حرفي)",
+        exploreZone: "استكشف المنطقة ←",
+        nextStop: "المحطة التالية",
+        backToMap: "العودة للخريطة",
+        prevZone: "→ المنطقة السابقة",
+        nextZone: "المنطقة التالية ←",
+        roleLabel: "الدور",
+        focusLabel: "التركيز",
+        infoTitle: "معلومات عملية للزائر",
+        colophon: "مسار تراث الصاغة وشارع المعز · القاهرة التاريخية، مصر",
+        exploredLabel: (n) => `تم استكشاف ${n}/٧`,
+        zoneLabel: (n) => `منطقة ٠${n}`,
+        passportTitle: "جواز صور الصاغة",
+        passportPrompt: "صوّر وارفع التفاصيل المعمارية والحرفية داخل كل منطقة لجمع النقاط واستبدالها من المنطقة ٧.",
+        openRewards: "افتح متجر المكافآت ←",
+        myPostcard: "بطاقتي البريدية",
+        dayMode: "نهارًا",
+        eveningMode: "مساءً",
+        liveNow: "الآن",
+        postcardTitle: "بطاقة مسار تراث الصاغة البريدية",
+        postcardSub: "احفظ أو شارك لوحة صورك المجمّعة من القاهرة التاريخية (١٠٨٠×١٣٥٠).",
+        downloadPostcard: "تحميل البطاقة (PNG)",
+        videoMissing: (src) => `الفيديو قريبًا — أضف ملف ${src} للتفعيل`,
+        stampsCountLabel: (n) => `${n} / ١٧ مكتشف`,
+        pointsTotalLabel: (n) => `${n} / ٣٥٠ نقطة`,
+        huntEyebrow: "تحدي الجواز: صوّر واكسب نقاط",
+        uploadPhoto: "ارفع صورة",
+        retakePhoto: "تغيير",
+        removePhoto: "حذف",
+        collectedSeal: "✓ تم الجمع",
+        rewardsTitle: "متجر تذكارات وحِرف المنطقة ٧",
+        rewardsSub: "استبدل نقاط جواز الصور من مكتب فناء الأنشطة.",
+        availablePoints: "النقاط المتاحة",
+        redeemBtn: "استبدل في المنطقة ٧",
+        needMorePts: (n) => `تحتاج ${n} نقطة إضافية`,
+        myVouchers: "قسائم الاستبدال الخاصة بك",
+        voucherNote: "اعرض هذا الكود في مكتب فناء الأنشطة بالمنطقة ٧ لاستلام مكافأتك.",
+        spotBtnIdle: "شاهدتها — اجمع الختم",
+        spotBtnDone: "✓ تم جمع الختم",
+        missingZonesNote: "اجمع أختام المناطق المتبقية لفتح شارة مستكشف الحِرف:",
+        audioTitle: "استمع: قصة المنطقة (١٥ ثانية)",
+        audioMissing: (src) => `الدليل الصوتي قريبًا — أضف ملف ${src} للتفعيل`,
+        phrasesTitle: "اعرضها لأحد الأهالي — عبارات سريعة",
+        phrasesHint: "اضغط على أي عبارة لعرضها بخط كبير أمام أحد أصحاب المحلات أو الحرفيين.",
+        closePhrase: "إغلاق",
+        quickPhrases: [
+          { en: "Where is the craft courtyard?", ar: "فين ساحة الحِرف؟", phonetic: "Fein sahet el-heraf?" },
+          { en: "Can I take a photo?", ar: "ممكن أصوّر؟", phonetic: "Momken asawar?" },
+          { en: "Where is Al-Muizz Street entrance?", ar: "فين مدخل شارع المعز؟", phonetic: "Fein madkhal share' el-Muizz?" },
+          { en: "Thank you, your work is beautiful!", ar: "شكرًا، شغلكم جميل جدًا!", phonetic: "Shukran, shoghlokom gameel geddan!" }
+        ],
+        trailInfoItems: [
+          { title: "أولوية المشاة", body: "يرجى ترك الممر الأوسط خاليًا دائمًا لحركة المشاة والطوارئ، مع التزام الجلسات وعروض المحلات بالأطراف." },
+          { title: "توصيلات العربات اليدوية", body: "للحفاظ على هدوء الشارع، تتم توريدات الورش عبر عربات يدوية منظّمة بين ٧:٠٠ و٩:٠٠ صباحًا خارج أوقات الذروة." },
+          { title: "آداب التصوير وزيارة الورش", body: "يُرجى الاستئذان قبل تصوير الحرفيين أثناء العمل، واستخدام نوافذ المشاهدة الزجاجية في المنطقة ٥ دون دخول أرضية الإنتاج." },
+          { title: "أجواء المساء والإنارة", body: "تنبض المناطق ١ و٢ و٤ بالحياة بعد الغروب مع الفوانيس النحاسية الدافئة (٢٧٠٠K–٣٠٠٠K) وجلسات الطعام والشاي حتى منتصف الليل." },
+          { title: "نقطة الانطلاق المقترحة", body: "ابدأ من المنطقة ١ (محلات الأحجار الكريمة) من شارع المعز لتعيش التدرج الهادئ من الفضاء العام إلى الحِرفة النشطة." }
+        ]
+      }
+    };
+
+    /* =====================================================================
+       3. ICONS (Minimal thin-stroke SVGs matching the maroon accent)
+       ===================================================================== */
+    const ICONS = {
+      arch: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V11a8 8 0 0116 0v10M2 21h20M9 21v-6a3 3 0 016 0v6"/></svg>`,
+      eye: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg>`,
+      shade: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h18M5 10l2-5h10l2 5M7 10v10M17 10v10M3 20h18"/></svg>`,
+      path: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 19a2 2 0 100-4 2 2 0 000 4zM18 9a2 2 0 100-4 2 2 0 000 4zM8 17h4a4 4 0 004-4V9"/></svg>`,
+      lamp: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v3M9 5h6l2 5-3 9H10L7 10l2-5zM9 21h6"/></svg>`,
+      dine: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3v7a3 3 0 006 0V3M9 3v18M17 3v18M17 3c2.5 0 3 4 3 7h-3"/></svg>`,
+      clock: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+      shield: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/></svg>`,
+      spark: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>`,
+      cup: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h12v7a5 5 0 01-5 5H9a5 5 0 01-5-5V8zM16 10h2a2.5 2.5 0 010 5h-2M8 3v2M12 3v2"/></svg>`,
+      tool: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 005.4-5.4l-2.5 2.5-2.8-2.8 2.3-2.7z"/></svg>`,
+      gem: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12l4 5-10 11L2 9l4-5zM2 9h20M12 20L8 9l4-5 4 5-4 11z"/></svg>`
+    };
+
+    /* =====================================================================
+       4. ZONES_DATA — Complete Pre-Populated Bilingual Content (Zones 1–7)
+       ===================================================================== */
+    const PHOTO_COLLECTIBLES = [
+      { id: "z1_1", zoneId: 1, pts: 20, title: { en: "Arched stone gateway & iron lattice grille", ar: "البوابة الحجرية المقوّسة والمشبّك الحديدي" } },
+      { id: "z1_2", zoneId: 1, pts: 20, title: { en: "Backlit corner gemstone vitrine", ar: "فاترينة الأحجار الكريمة المضاءة عند الزاوية" } },
+      { id: "z1_3", zoneId: 1, pts: 15, title: { en: "Overhead timber pergola shade", ar: "مظلة البرجولا الخشبية العلوية" } },
+      { id: "z2_1", zoneId: 2, pts: 20, title: { en: "Warm brass hanging lantern glow", ar: "توهج الفوانيس النحاسية المعلقة الدافئة" } },
+      { id: "z2_2", zoneId: 2, pts: 20, title: { en: "Side dining tables keeping the center lane clear", ar: "الطاولات الجانبية مع خلو الممر الأوسط" } },
+      { id: "z3_1", zoneId: 3, pts: 25, title: { en: "Carved stone facade or mashrabiya detail", ar: "واجهة حجرية منحوتة أو تفاصيل مشربية" } },
+      { id: "z3_2", zoneId: 3, pts: 20, title: { en: "Traditional henna artistry stop", ar: "محطة فنون الحناء التقليدية" } },
+      { id: "z4_1", zoneId: 4, pts: 15, title: { en: "Shaded timber coffeehouse seating", ar: "جلسات المقهى الخشبية الظليلة" } },
+      { id: "z4_2", zoneId: 4, pts: 15, title: { en: "Traditional brass tea or coffee service", ar: "ضيافة الشاي أو القهوة النحاسية التقليدية" } },
+      { id: "z5_1", zoneId: 5, pts: 30, title: { en: "Vertical exhaust riser routing fumes to the roof", ar: "المدخنة الرأسية لتصريف الأبخرة فوق السطح" } },
+      { id: "z5_2", zoneId: 5, pts: 25, title: { en: "Transparent bi-fold viewing window into a workshop", ar: "نافذة المشاهدة الزجاجية القابلة للطي للورشة" } },
+      { id: "z5_3", zoneId: 5, pts: 20, title: { en: "Artisan Guild & QR Trail plaque", ar: "لوحة نقابة الحرفيين ورمز المسار" } },
+      { id: "z6_1", zoneId: 6, pts: 20, title: { en: "Unified carved-wood storefront fascia", ar: "الواجهة الخشبية المنحوتة الموحدة للمحلات" } },
+      { id: "z6_2", zoneId: 6, pts: 15, title: { en: "Low-glare warm gold or silver showcase", ar: "فاترينة الذهب أو الفضة الدافئة قليلة الوهج" } },
+      { id: "z7_1", zoneId: 7, pts: 20, title: { en: "Shared craft courtyard making tables", ar: "طاولات الصناعة في فناء الحِرف المشترك" } },
+      { id: "z7_2", zoneId: 7, pts: 25, title: { en: "Personalized engraving or jewelry bench", ar: "منضدة النقش أو الصياغة المخصصة" } },
+      { id: "z7_3", zoneId: 7, pts: 25, title: { en: "Your favorite take-home souvenir preview", ar: "تذكارك المفضل الذي ترغب في أخذه معك" } }
+    ];
+
+    const REWARDS_CATALOG = [
+      { id: "bookmark", cost: 60, image: "rewards/bookmark.jpg", title: { en: "Al-Sagha Bookmark & Sticker Set", ar: "مجموعة فاصل كتاب وملصقات الصاغة" } },
+      { id: "postcards", cost: 100, image: "rewards/postcards.jpg", title: { en: "Postcard Pack (Historic Drawings)", ar: "مجموعة بطاقات بريدية (رسومات تاريخية)" } },
+      { id: "keychain", cost: 160, image: "rewards/keychain.jpg", title: { en: "Custom Engraved Brass Keychain", ar: "ميدالية نحاسية منقوشة بالاسم" } },
+      { id: "workshop25", cost: 220, image: "rewards/workshop25.jpg", title: { en: "Intro Jewelry Workshop Discount (25% Off)", ar: "خصم ٢٥٪ على ورشة الصياغة التعريفية" } }
+    ];
+
+    const ZONES_DATA = [
+      {
+        id: 1,
+        color: "#9c7a44",
+        tag: { en: "START HERE", ar: "نقطة الانطلاق" },
+        activityBadge: { en: "Day & Evening", ar: "نهارًا ومساءً" },
+        title: { en: "Gemstones Shops", ar: "محلات الأحجار الكريمة" },
+        subtitle: {
+          en: "The Trailhead: Arrival, Visual Hook & Specialty Retail",
+          ar: "بداية المسار: الوصول، الجذب البصري، والتجارة المتخصصة"
+        },
+        role: { en: "Precious Stones & Jewelry Trading Hub", ar: "مركز تجارة الأحجار الكريمة والمجوهرات" },
+        focus: { en: "Main Entry from Al-Muizz Street", ar: "المدخل الرئيسي من شارع المعز" },
+        audioSrc: { en: "audio/zone1_en.mp3", ar: "audio/zone1_ar.mp3" },
+        videoSrc: "video/zone1.mp4",
+        videoTitle: { en: "Meet the Craft: 30-Sec Zone Reel", ar: "لقاء مع الحِرفة: فيديو قصير" },
+        photos: [
+          { src: "zone1_entry.jpg", caption: { en: "Entrance from Al-Muizz Street", ar: "المدخل من شارع المعز" } },
+          { src: "zone1_alley.jpg", caption: { en: "Shaded Pergola Arrival", ar: "الوصول عبر المظلة الظليلة" } }
+        ],
+        featuresHeading: { en: "Why Start Here?", ar: "لماذا نبدأ من هنا؟" },
+        features: [
+          { icon: "arch", title: { en: "Physical Gateway", ar: "بوابة معمارية" }, sub: { en: "Frames Al-Muizz entry", ar: "تؤطّر مدخل المعز" } },
+          { icon: "eye", title: { en: "Identity Hook", ar: "جاذبية الهوية" }, sub: { en: "Draws passersby inside", ar: "تجذب المارة للداخل" } },
+          { icon: "shade", title: { en: "Comfort Shift", ar: "تحوّل مريح" }, sub: { en: "Shade slows pace", ar: "الظل يبطئ الخطى" } },
+          { icon: "path", title: { en: "Story Pacing", ar: "تدرج الحكاية" }, sub: { en: "Calm to craft", ar: "من الهدوء للحِرفة" } }
+        ],
+        specialType: "zone1-gradient",
+        gradientSteps: [
+          { num: "01", label: { en: "Arrival & Gems", ar: "الوصول والأحجار" } },
+          { num: "02", label: { en: "Gather & Dine", ar: "التجمع والمطاعم" } },
+          { num: "04", label: { en: "Pause & Cafés", ar: "الاستراحة والمقاهي" } },
+          { num: "05", label: { en: "Craft & Making", ar: "الحِرفة والصناعة" } }
+        ]
+      },
+      {
+        id: 2,
+        color: "#8a5a36",
+        tag: { en: "NIGHTTIME ANCHOR", ar: "محور السهر والخدمات" },
+        activityBadge: { en: "Evening Peak", ar: "ذروة المساء" },
+        title: { en: "Restaurant & Services", ar: "المطاعم والخدمات" },
+        subtitle: {
+          en: "Everyday Dining Promenade & Neighborhood Services",
+          ar: "ممشى الطعام اليومي وخدمات الحي"
+        },
+        role: { en: "Daily Social & Dining Hub", ar: "مركز اجتماعي ويومي للطعام" },
+        focus: { en: "Evening Streetscape Activation", ar: "تفعيل الشارع مساءً" },
+        audioSrc: { en: "audio/zone2_en.mp3", ar: "audio/zone2_ar.mp3" },
+        videoSrc: "video/zone2.mp4",
+        videoTitle: { en: "Meet the Craft: 30-Sec Zone Reel", ar: "لقاء مع الحِرفة: فيديو قصير" },
+        photos: [
+          { src: "zone2_night.jpg", caption: { en: "Warm Brass Lantern Corridor", ar: "ممر الفوانيس النحاسية الدافئة" } },
+          { src: "zone2_storefront.jpg", caption: { en: "Active Edge Tables & Storefronts", ar: "واجهات المحلات وجلسات الأطراف" } }
+        ],
+        featuresHeading: { en: "After Sunset: Nighttime Activation", ar: "بعد الغروب: التفعيل الليلي" },
+        features: [
+          { icon: "lamp", title: { en: "Warm Brass Glow", ar: "توهج نحاسي دافئ" }, sub: { en: "Safe lit corridor", ar: "ممر مضاء وآمن" } },
+          { icon: "dine", title: { en: "Evening Dining", ar: "طعام المساء" }, sub: { en: "Active edge tables", ar: "جلسات على الأطراف" } },
+          { icon: "clock", title: { en: "Extended Hours", ar: "ساعات ممتدة" }, sub: { en: "Alive past sunset", ar: "حياة بعد الغروب" } },
+          { icon: "shield", title: { en: "Natural Safety", ar: "أمان طبيعي" }, sub: { en: "Eyes on street", ar: "رقابة مجتمعية هادئة" } }
+        ],
+        specialType: "zone2-timelapse",
+        timelapse: [
+          {
+            time: { en: "5 PM", ar: "٥ م" },
+            label: { en: "Dusk Lanterns", ar: "فوانيس الغروب" },
+            desc: {
+              en: "Warm 2700K–3000K brass lanterns flicker on along timber fascias as afternoon shoppers transition toward dinner.",
+              ar: "تُضاء الفوانيس النحاسية الدافئة (٢٧٠٠K–٣٠٠٠K) على الواجهات الخشبية مع تحول حركة الزوار نحو المساء."
+            }
+          },
+          {
+            time: { en: "7 PM", ar: "٧ م" },
+            label: { en: "Peak Dining", ar: "ذروة الطعام" },
+            desc: {
+              en: "Edge tables fill while the central walking lane stays open and comfortable for families and emergency access.",
+              ar: "تمتلئ الجلسات الجانبية مع بقاء الممر الأوسط مفتوحًا ومريحًا للعائلات وحركة الطوارئ."
+            }
+          },
+          {
+            time: { en: "10 PM", ar: "١٠ م" },
+            label: { en: "Evening Tea", ar: "شاي السهرة" },
+            desc: {
+              en: "Music softens and aromas of mint tea and cardamom carry the social rhythm between Zone 2 and adjacent cafés.",
+              ar: "يهدأ الإيقاع وتنتشر روائح الشاي بالنعناع والقهوة لتصل الأجواء الاجتماعية بين المطاعم والمقاهي."
+            }
+          },
+          {
+            time: { en: "12 AM", ar: "١٢ ص" },
+            label: { en: "Lit Safety", ar: "إضاءة وأمان" },
+            desc: {
+              en: "Mixed-use quiet hours begin; consistent low-glare facade lighting keeps the corridor clear, calm, and legible.",
+              ar: "تبدأ ساعات الهدوء للسكان مع استمرار الإضاءة الهادئة للواجهات لضمان الأمان والوضوح ليلًا."
+            }
+          }
+        ]
+      },
+      {
+        id: 3,
+        color: "#7c462e",
+        tag: { en: "HERITAGE SPINE", ar: "محور التراث" },
+        activityBadge: { en: "Day & Dusk", ar: "نهارًا ومغربًا" },
+        title: { en: "Historical Path (Al-Muizz Street)", ar: "المسار التاريخي (شارع المعز)" },
+        subtitle: {
+          en: "Heritage Spine & Cultural Storytelling Walk",
+          ar: "محور التراث وجولة الحكايات الثقافية"
+        },
+        role: { en: "Historic Corridor", ar: "ممر تاريخي" },
+        focus: { en: "Cultural Heritage & Henna Experiences", ar: "التراث الثقافي وتجارب الحناء" },
+        audioSrc: { en: "audio/zone3_en.mp3", ar: "audio/zone3_ar.mp3" },
+        videoSrc: "video/zone3.mp4",
+        videoTitle: { en: "Meet the Craft: 30-Sec Zone Reel", ar: "لقاء مع الحِرفة: فيديو قصير" },
+        photos: [
+          { src: "zone3_muizz.jpg", caption: { en: "Historic Facades & Storytelling Markers", ar: "الواجهات التاريخية ولوحات الحكايات" } },
+          { src: "zone3_henna.jpg", caption: { en: "Traditional Henna Artistry Along the Route", ar: "فنون الحناء التقليدية على طول المسار" } }
+        ],
+        featuresHeading: { en: "Walking the Historic Spine", ar: "السير في محور التاريخ" },
+        features: [
+          { icon: "arch", title: { en: "Heritage Facades", ar: "واجهات تراثية" }, sub: { en: "Restored stone detail", ar: "تفاصيل حجرية مرممة" } },
+          { icon: "path", title: { en: "Story Markers", ar: "نقاط الحكاية" }, sub: { en: "Bilingual plaque stops", ar: "لوحات إرشادية ثنائية" } },
+          { icon: "spark", title: { en: "Henna Artistry", ar: "فنون الحناء" }, sub: { en: "Local craft stalls", ar: "تجربة حرفية محلية" } },
+          { icon: "eye", title: { en: "Photo Framing", ar: "لقطات معمارية" }, sub: { en: "Clear axis views", ar: "محاور بصرية واضحة" } }
+        ],
+        specialType: "note",
+        noteTitle: { en: "Photography & Walking Tip", ar: "نصيحة للمشي والتصوير" },
+        noteBody: {
+          en: "Pause beneath the limestone arches in late afternoon when diagonal sunlight illuminates carved mashrabiya details without harsh glare.",
+          ar: "توقف تحت العقود الحجرية في أواخر العصر حين تسقط أشعة الشمس المائلة لتبرز تفاصيل المشربيات دون وهج."
+        }
+      },
+      {
+        id: 4,
+        color: "#713825",
+        tag: { en: "REST & PAUSE", ar: "استراحة وتجمع" },
+        activityBadge: { en: "All Day", ar: "طوال اليوم" },
+        title: { en: "Traditional Cafés", ar: "المقاهي التقليدية" },
+        subtitle: {
+          en: "Pause, Social Gathering & Shaded Hospitality",
+          ar: "استراحة، تجمع اجتماعي، وضيافة ظليلة"
+        },
+        role: { en: "Rest & Social Pause", ar: "محطة راحة وتواصل" },
+        focus: { en: "Traditional Coffeehouse Thresholds", ar: "عتبات المقاهي التقليدية" },
+        audioSrc: { en: "audio/zone4_en.mp3", ar: "audio/zone4_ar.mp3" },
+        videoSrc: "video/zone4.mp4",
+        videoTitle: { en: "Meet the Craft: 30-Sec Zone Reel", ar: "لقاء مع الحِرفة: فيديو قصير" },
+        photos: [
+          { src: "zone4_cafe.jpg", caption: { en: "Shaded Timber Seating & Hospitality", ar: "جلسات خشبية ظليلة وضيافة أصيلة" } },
+          { src: "zone4_tea.jpg", caption: { en: "Mid-Trail Tea & Coffee Pause", ar: "وقفة شاي وقهوة في منتصف المسار" } }
+        ],
+        featuresHeading: { en: "Mid-Journey Hospitality", ar: "ضيافة منتصف المسار" },
+        features: [
+          { icon: "cup", title: { en: "Tea & Coffee", ar: "شاي وقهوة" }, sub: { en: "Traditional brass service", ar: "ضيافة نحاسية تقليدية" } },
+          { icon: "shade", title: { en: "Shaded Edges", ar: "حواف ظليلة" }, sub: { en: "Cool seating alcoves", ar: "جلسات هادئة ومظللة" } },
+          { icon: "clock", title: { en: "Slow Pace", ar: "إيقاع هادئ" }, sub: { en: "Resets visitor rhythm", ar: "تجدد طاقة الزائر" } },
+          { icon: "path", title: { en: "Calm Contrast", ar: "تباين مدروس" }, sub: { en: "Before Zone 5", ar: "قبل ورش الصاغة" } }
+        ],
+        specialType: "note",
+        noteTitle: { en: "Transition to Active Craft", ar: "الانتقال إلى الحِرفة النشطة" },
+        noteBody: {
+          en: "This quiet social threshold intentionally prepares visitors for the sensory shift ahead as you enter Zone 5’s working goldsmith courtyards.",
+          ar: "تهيّئ هذه العتبة الهادئة الزوار بصريًا وحسيًا للانتقال إلى أجواء الورش النشطة في المنطقة الخامسة."
+        }
+      },
+      {
+        id: 5,
+        color: "#64281d",
+        tag: { en: "CRAFT CORE", ar: "قلب الحِرفة" },
+        activityBadge: { en: "Daytime Active", ar: "نشاط نهاري" },
+        title: { en: "Workshops & El-Sagha Craft", ar: "الورش وحِرفة الصاغة" },
+        subtitle: {
+          en: "Craft Trail: Preservation, Apprenticeship & Workplace Upgrades",
+          ar: "مسار الحِرفة: الصون، التلمذة، وتطوير بيئة العمل"
+        },
+        role: { en: "Living Heritage & Craft Hub", ar: "مركز تراث حي وحِرف يدوية" },
+        focus: { en: "Historic Craft Courtyards", ar: "أفنية الحِرف التاريخية" },
+        audioSrc: { en: "audio/zone5_en.mp3", ar: "audio/zone5_ar.mp3" },
+        videoSrc: "video/zone5.mp4",
+        videoTitle: { en: "Meet the Craft: 30-Sec Zone Reel", ar: "لقاء مع الحِرفة: فيديو قصير" },
+        photos: [
+          { src: "zone5_alley.jpg", caption: { en: "Upgraded Craft Alley", ar: "ممر الورش المطوّر" } },
+          { src: "zone5_electroplating.jpg", caption: { en: "Electroplating & Finishing", ar: "ورشة الطلاء الكهربائي والتشطيب" } },
+          { src: "zone5_metalwork.jpg", caption: { en: "Metalworking & Machine Workshop", ar: "ورشة تشكيل المعادن والمخارط" } }
+        ],
+        featuresHeading: { en: "Living Craft Priorities", ar: "أولويات الحِرفة الحية" },
+        features: [
+          { icon: "tool", title: { en: "Safer Workplaces", ar: "بيئة عمل آمنة" }, sub: { en: "Ventilation & guards", ar: "تهوية وحماية حديثة" } },
+          { icon: "eye", title: { en: "Open Viewing", ar: "مشاهدة آمنة" }, sub: { en: "Glazed timber windows", ar: "نوافذ خشبية زجاجية" } },
+          { icon: "shield", title: { en: "Clean Air", ar: "هواء أنظف" }, sub: { en: "Vertical roof exhaust", ar: "مداخن رأسية للأسطح" } },
+          { icon: "spark", title: { en: "Apprenticeship", ar: "تدريب الأجيال" }, sub: { en: "Passing skills on", ar: "نقل المهارات التراثية" } }
+        ],
+        specialType: "zone5-workshops",
+        operationalFixes: [
+          {
+            title: { en: "Off-Peak Hand-Cart Logistics", ar: "توريدات العربات اليدوية خارج الذروة" },
+            desc: {
+              en: "Replaces scooter and forklift clutter with timed manual deliveries to keep the pedestrian & emergency corridor clear.",
+              ar: "تستبدل فوضى الدراجات والمعدات بتوريدات يدوية منظّمة للحفاظ على مسار المشاة والطوارئ."
+            }
+          },
+          {
+            title: { en: "Transparent Production Thresholds", ar: "واجهات إنتاج شفافة" },
+            desc: {
+              en: "Glazed viewing windows and bi-fold timber storefronts replace closed metal shutters so visitors safely watch goldsmiths at work.",
+              ar: "نوافذ زجاجية وواجهات خشبية قابلة للطي تحل محل المصاريع المعدنية المغلقة لمشاهدة الصاغة بأمان."
+            }
+          },
+          {
+            title: { en: "Vertical Shaft Exhaust Routing", ar: "تصريف رأسي للعوادم" },
+            desc: {
+              en: "Captures fumes at the source, filters internally, and vents vertically above the roof rather than into the residential alley.",
+              ar: "يلتقط الأبخرة من المصدر، ويُرشّحها داخليًا، ثم يصرفها رأسيًا فوق السطح بعيدًا عن الزقاق السكني."
+            }
+          }
+        ],
+        typologies: {
+          electroplating: {
+            label: { en: "Electroplating & Finishing Workshop", ar: "ورشة الطلاء الكهربائي والتشطيب" },
+            items: [
+              { en: "Localized exhaust hoods & internal filtration", ar: "أغطية سحب موضعية وترشيح داخلي" },
+              { en: "Upgraded chemical processing vats", ar: "أحواض معالجة مطوّرة وآمنة" },
+              { en: "Secured exterior gas cylinder cage", ar: "قفص مؤمّن لأسطوانات الغاز" },
+              { en: "Non-slip terracotta floor finish", ar: "أرضيات تيراكوتا مانعة للانزلاق" },
+              { en: "Central stainless drainage grate", ar: "مجرى صرف مركزي سهل التنظيف" }
+            ]
+          },
+          metalwork: {
+            label: { en: "Metalworking & Machine Workshop", ar: "ورشة تشكيل المعادن والمخارط" },
+            items: [
+              { en: "Restored historic limestone portal", ar: "ترميم البوابة الحجرية التاريخية" },
+              { en: "Hydraulic press with safety guard", ar: "مكبس هيدروليكي بواقي أمان" },
+              { en: "Precision lathe & local dust hood", ar: "مخرطة دقيقة مع غطاء شفط موضعي" },
+              { en: "Dedicated warm LED task lighting", ar: "إضاءة عمل LED موجهة" },
+              { en: "Organized tool pegboard wall", ar: "لوحة تنظيم الأدوات اليدوية" },
+              { en: "PPE & fire extinguisher station", ar: "محطة مهمات وقاية وطفاية حريق" },
+              { en: "Dedicated apprenticeship bench", ar: "منضدة مخصصة لتدريب المتدربين" }
+            ]
+          }
+        },
+        rhythm: [
+          { time: "07:00–09:00", label: { en: "Material Supply (Hand-Carts)", ar: "توريد الخامات (عربات يدوية)" } },
+          { time: "09:00–17:00", label: { en: "Active Production & Training", ar: "الإنتاج النشط والتدريب" } },
+          { time: "17:00–22:00", label: { en: "Craft Viewing & Retail", ar: "مشاهدة الحِرفة والبيع" } }
+        ]
+      },
+      {
+        id: 6,
+        color: "#5e221a",
+        tag: { en: "MARKET HEART", ar: "قلب السوق" },
+        activityBadge: { en: "Busy Commercial", ar: "نشاط تجاري" },
+        title: { en: "Gold & Silver Shops", ar: "محلات الذهب والفضة" },
+        subtitle: {
+          en: "Historic Market Core & Precious Metals Trade",
+          ar: "قلب السوق التاريخي وتجارة المعادن النفيسة"
+        },
+        role: { en: "Commercial Core", ar: "القلب التجاري" },
+        focus: { en: "Traditional Jewelry Retail", ar: "تجارة المجوهرات التقليدية" },
+        audioSrc: { en: "audio/zone6_en.mp3", ar: "audio/zone6_ar.mp3" },
+        videoSrc: "video/zone6.mp4",
+        videoTitle: { en: "Meet the Craft: 30-Sec Zone Reel", ar: "لقاء مع الحِرفة: فيديو قصير" },
+        photos: [
+          { src: "zone6_gold.jpg", caption: { en: "Refined Showcases & Wood Fascias", ar: "واجهات عرض أنيقة ولافتات خشبية" } },
+          { src: "zone6_market.jpg", caption: { en: "Clear Pedestrian Flow Through Al-Sagha", ar: "حركة مشاة منظّمة في قلب الصاغة" } }
+        ],
+        featuresHeading: { en: "Authentic Market Character", ar: "طابع السوق الأصيل" },
+        features: [
+          { icon: "gem", title: { en: "Refined Displays", ar: "عرض راقٍ" }, sub: { en: "Low-glare warm glass", ar: "زجاج دافئ قليل الوهج" } },
+          { icon: "arch", title: { en: "Wood Fascias", ar: "لافتات خشبية" }, sub: { en: "Unified heritage signage", ar: "هوية بصرية موحدة" } },
+          { icon: "path", title: { en: "Clear Flow", ar: "انسيابية الحركة" }, sub: { en: "No sidewalk clutter", ar: "رصيف منظم وخالٍ" } },
+          { icon: "shield", title: { en: "Trusted Trade", ar: "تجارة موثوقة" }, sub: { en: "Generations of craft", ar: "أجيال من الخبرة" } }
+        ],
+        specialType: "note",
+        noteTitle: { en: "Browsing the Heart of Al-Sagha", ar: "التسوق في قلب الصاغة" },
+        noteBody: {
+          en: "Notice how harmonized timber signage and warm interior lighting replace harsh flashing signs, letting the jewelry and historic architecture lead.",
+          ar: "لاحظ كيف حلّت اللافتات الخشبية المنسقة والإضاءة الداخلية الدافئة محل الإعلانات الساطعة لإبراز جمال المصوغات والعمارة."
+        }
+      },
+      {
+        id: 7,
+        color: "#5a1e18",
+        tag: { en: "END", ar: "محطة الختام والتجربة" },
+        activityBadge: { en: "Interactive", ar: "تفاعلي" },
+        title: { en: "Activity Zone & Court", ar: "ساحة الأنشطة والتجربة" },
+        subtitle: {
+          en: "Hands-On Craft, Personalization & Souvenir Courtyard",
+          ar: "ورش عملية، تخصيص التذكارات، وفناء الهدايا"
+        },
+        role: { en: "Interactive Finale", ar: "الختام التفاعلي" },
+        focus: { en: "Making & Take-Home Memories", ar: "الصناعة وذكريات تأخذها معك" },
+        audioSrc: { en: "audio/zone7_en.mp3", ar: "audio/zone7_ar.mp3" },
+        videoSrc: "video/zone7.mp4",
+        videoTitle: { en: "Meet the Craft: 30-Sec Zone Reel", ar: "لقاء مع الحِرفة: فيديو قصير" },
+        photos: [
+          { src: "zone7_court.jpg", caption: { en: "Shared Courtyard & Making Tables", ar: "الفناء المشترك وطاولات الصناعة" } },
+          { src: "zone7_souvenirs.jpg", caption: { en: "Personalized Jewelry & Game Souvenirs", ar: "تذكارات مخصصة وألعاب تراثية" } }
+        ],
+        featuresHeading: { en: "Hands-On Finale", ar: "تجربة ختامية عملية" },
+        features: [
+          { icon: "tool", title: { en: "Try Jewelry", ar: "جرّب الصياغة" }, sub: { en: "Intro hands-on bench", ar: "ورشة تعريفية مبسطة" } },
+          { icon: "spark", title: { en: "Personalize", ar: "تخصيص القطع" }, sub: { en: "Custom engraved motifs", ar: "نقش وزخارف خاصة" } },
+          { icon: "gem", title: { en: "Craft Games", ar: "ألعاب تراثية" }, sub: { en: "Take-home souvenir kits", ar: "تذكارات مستوحاة من الصاغة" } },
+          { icon: "arch", title: { en: "Shared Court", ar: "فناء مشترك" }, sub: { en: "Rest & reflect", ar: "استراحة وتأمل" } }
+        ],
+        specialType: "zone7-complete"
+      }
+    ];
+    const currentHour = new Date().getHours();
+    const realTimeMode = (currentHour >= 6 && currentHour < 17) ? "day" : "evening";
+
+    const state = {
+      lang: "en",
+      selectedZoneId: null,
+      activeZoneId: null,
+      viewMode: "map", // "map" | "zone" | "rewards" | "postcard"
+      timeMode: realTimeMode,
+      workshopTab: "electroplating",
+      timelapseIdx: 0,
+      debugHotspots: false,
+      explored: new Set(),
+      stamps: new Set(),
+      passport: {}, // { collectibleId: dataUrlThumbnail }
+      vouchers: []  // [{ code, rewardId, title, cost, date }]
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("alsagha_explored") || "[]");
+      if (Array.isArray(saved)) saved.forEach((n) => state.explored.add(n));
+    } catch (_) {}
+
+    try {
+      const savedStamps = JSON.parse(localStorage.getItem("alsagha_stamps") || "[]");
+      if (Array.isArray(savedStamps)) savedStamps.forEach((n) => state.stamps.add(Number(n)));
+    } catch (_) {}
+
+    try {
+      const savedPassport = JSON.parse(localStorage.getItem("alsagha_passport") || "{}");
+      if (savedPassport && typeof savedPassport === "object") state.passport = savedPassport;
+    } catch (_) {}
+
+    try {
+      const savedVouchers = JSON.parse(localStorage.getItem("alsagha_vouchers") || "[]");
+      if (Array.isArray(savedVouchers)) state.vouchers = savedVouchers;
+    } catch (_) {}
+
+    function saveExplored() {
+      try {
+        localStorage.setItem("alsagha_explored", JSON.stringify([...state.explored]));
+      } catch (_) {}
+    }
+
+    function saveStamps() {
+      try {
+        localStorage.setItem("alsagha_stamps", JSON.stringify([...state.stamps]));
+      } catch (_) {}
+    }
+
+    function savePassport() {
+      try {
+        localStorage.setItem("alsagha_passport", JSON.stringify(state.passport));
+      } catch (_) {}
+    }
+
+    function saveVouchers() {
+      try {
+        localStorage.setItem("alsagha_vouchers", JSON.stringify(state.vouchers));
+      } catch (_) {}
+    }
+
+    function getEarnedPoints() {
+      return PHOTO_COLLECTIBLES.reduce((sum, c) => sum + (state.passport[c.id] ? c.pts : 0), 0);
+    }
+
+    function getSpentPoints() {
+      return state.vouchers.reduce((sum, v) => sum + (v.cost || 0), 0);
+    }
+
+    function getAvailablePoints() {
+      return Math.max(0, getEarnedPoints() - getSpentPoints());
+    }
+
+    function getCollectedCount() {
+      return PHOTO_COLLECTIBLES.filter((c) => !!state.passport[c.id]).length;
+    }
+
+    function compressImageToDataUrl(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 360;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL("image/jpeg", 0.65));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveStamps() {
+      try {
+        localStorage.setItem("alsagha_stamps", JSON.stringify([...state.stamps]));
+      } catch (_) {}
+    }
+
+    const t = (key) => UI_STRINGS[state.lang][key];
+    const tx = (obj) => (obj && typeof obj === "object" ? obj[state.lang] : obj || "");
+    const getZone = (id) => ZONES_DATA.find((z) => z.id === Number(id));
+
+    /* =====================================================================
+       6. DOM REFERENCES
+       ===================================================================== */
+    const mapView = document.getElementById("mapView");
+    const detailView = document.getElementById("detailView");
+    const rewardsView = document.getElementById("rewardsView");
+    const postcardView = document.getElementById("postcardView");
+    const mapFrame = document.getElementById("mapFrame");
+    const liveStatusBar = document.getElementById("liveStatusBar");
+    const modeDayBtn = document.getElementById("modeDayBtn");
+    const modeEveningBtn = document.getElementById("modeEveningBtn");
+    const hotspotLayer = document.getElementById("hotspotLayer");
+    const zoneStrip = document.getElementById("zoneStrip");
+    const stampCounter = document.getElementById("stampCounter");
+    const pointsSummaryBadge = document.getElementById("pointsSummaryBadge");
+    const topPointsLabel = document.getElementById("topPointsLabel");
+    const exploredCounter = document.getElementById("exploredCounter");
+
+    const previewSheet = document.getElementById("previewSheet");
+    const sheetBackdrop = document.getElementById("sheetBackdrop");
+    const infoDrawer = document.getElementById("infoDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const drawerBody = document.getElementById("drawerBody");
+    const phraseModal = document.getElementById("phraseModal");
+    const voucherModal = document.getElementById("voucherModal");
+    const debugToggle = document.getElementById("debugToggle");
+    const debugReadout = document.getElementById("debugReadout");
+
+    /* =====================================================================
+       7. RENDERING FUNCTIONS
+       ===================================================================== */
+    function renderHotspots() {
+      const highlightedZones = state.timeMode === "day" ? [1, 5, 6] : [2, 4];
+      hotspotLayer.classList.toggle("is-debug", state.debugHotspots);
+      if (mapFrame) mapFrame.classList.toggle("is-evening", state.timeMode === "evening");
+      hotspotLayer.innerHTML = MAP_HOTSPOTS.map((hs) => {
+        const z = getZone(hs.id);
+        if (!z) return "";
+        const isSel = state.selectedZoneId === z.id;
+        const isTimeHl = highlightedZones.includes(z.id);
+        return `
+          <button
+            type="button"
+            class="hotspot ${isSel ? "is-selected" : ""} ${isTimeHl ? "is-time-highlight" : ""}"
+            data-zone-id="${z.id}"
+            style="top:${hs.top}%; left:${hs.left}%; width:${hs.width}%; height:${hs.height}%; --zone-color:${hs.color};"
+            aria-label="${t("zoneLabel")(z.id)}: ${tx(z.title)}"
+          >
+            <span class="hotspot-pin">
+              <span class="hotspot-dot">${z.id}</span>
+              <span class="hotspot-label">${tx(z.title).split("(")[0].trim()}</span>
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      hotspotLayer.querySelectorAll(".hotspot").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.zoneId);
+          if (state.debugHotspots) {
+            const hs = MAP_HOTSPOTS.find((h) => h.id === id);
+            debugReadout.innerHTML = `<strong>Zone 0${id}:</strong> <code>top: ${hs.top}%, left: ${hs.left}%, width: ${hs.width}%, height: ${hs.height}%</code>`;
+          } else {
+            openPreview(id);
+          }
+        });
+      });
+    }
+
+    function renderLiveStatus() {
+      if (!modeDayBtn || !modeEveningBtn || !liveStatusBar) return;
+      modeDayBtn.classList.toggle("is-active", state.timeMode === "day");
+      modeEveningBtn.classList.toggle("is-active", state.timeMode === "evening");
+
+      const isLive = state.timeMode === realTimeMode;
+      const liveBadge = isLive
+        ? `<span class="live-dot" aria-hidden="true"></span><strong>${t("liveNow")}:</strong> `
+        : "";
+
+      if (state.timeMode === "day") {
+        liveStatusBar.innerHTML = state.lang === "ar"
+          ? `${liveBadge}أبرز النشاط النهاري الآن: <strong>المنطقة ١ (الأحجار الكريمة)</strong> · <strong>المنطقة ٥ (الورش النشطة)</strong> · <strong>المنطقة ٦ (الذهب والفضة)</strong>.`
+          : `${liveBadge}Active now: <strong>Zone 1 (Gemstones)</strong> · <strong>Zone 5 (Active Workshops)</strong> · <strong>Zone 6 (Gold &amp; Silver)</strong>.`;
+      } else {
+        const eveningDetail = state.lang === "ar"
+          ? "٥–٧ م فوانيس الغروب · ٧–١٠ م ذروة الطعام · ١٠ م–١٢ ص شاي السهرة وإضاءة الأمان."
+          : "5–7 PM Dusk Lanterns · 7–10 PM Peak Dining · 10 PM–12 AM Evening Tea &amp; Lit Safety.";
+        liveStatusBar.innerHTML = state.lang === "ar"
+          ? `${liveBadge}أبرز النشاط المسائي: <strong>المنطقة ٢ (ممشى المطاعم)</strong> · <strong>المنطقة ٤ (المقاهي)</strong> — ${eveningDetail}`
+          : `${liveBadge}Active now: <strong>Zone 2 (Dining Promenade)</strong> · <strong>Zone 4 (Cafés)</strong> — ${eveningDetail}`;
+      }
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (UI_STRINGS[state.lang][key]) {
+          el.textContent = UI_STRINGS[state.lang][key];
+        }
+      });
+
+      document.getElementById("langLabel").textContent = t("langBtn");
+      exploredCounter.textContent = t("exploredLabel")(state.explored.size);
+
+      renderLiveStatus();
+      renderHotspots();
+      renderZoneStrip();
+      renderStampPassport();
+      renderInfoDrawer();
+
+      if (state.selectedZoneId) {
+        fillPreviewSheet(state.selectedZoneId);
+      }
+      if (state.viewMode === "zone" && state.activeZoneId) {
+        renderDetailView(state.activeZoneId);
+      }
+      if (state.viewMode === "rewards") {
+        renderRewardsView();
+      }
+      if (state.viewMode === "postcard") {
+        renderPostcardView();
+      }
+    }
+
+    function renderStampPassport() {
+      const count = getCollectedCount();
+      const earned = getEarnedPoints();
+      const avail = getAvailablePoints();
+      if (stampCounter) stampCounter.textContent = t("stampsCountLabel")(count);
+      if (pointsSummaryBadge) pointsSummaryBadge.textContent = t("pointsTotalLabel")(earned);
+      if (topPointsLabel) topPointsLabel.textContent = state.lang === "ar" ? `${avail} ن` : `${avail} pts`;
+    }
+
+    function renderRewardsView() {
+      const avail = getAvailablePoints();
+      const vouchersHtml = state.vouchers.length
+        ? `<div class="module-box" style="margin-top:18px;">
+            <h3 class="module-title">${t("myVouchers")}</h3>
+            <div class="voucher-list">
+              ${state.vouchers.map((v) => `
+                <div class="voucher-item">
+                  <div>
+                    <div style="font-size:0.86rem; font-weight:600;">${tx(v.title)}</div>
+                    <div style="font-size:0.72rem; color:var(--text-muted);">${v.date}</div>
+                  </div>
+                  <span class="voucher-code">${v.code}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>`
+        : "";
+
+      rewardsView.innerHTML = `
+        <div class="container">
+          <div style="margin-bottom:14px;">
+            <button type="button" class="back-link" id="rewardsBackBtn">${t("backToMap")}</button>
+          </div>
+          <h1 class="detail-title">${t("rewardsTitle")}</h1>
+          <p class="detail-subtitle" style="margin-bottom:16px;">${t("rewardsSub")}</p>
+
+          <div class="rewards-balance-card">
+            <div>
+              <div style="font-size:0.74rem; font-weight:600; color:var(--text-secondary); text-transform:uppercase;">${t("availablePoints")}</div>
+              <div class="rewards-balance-num">${avail} ${state.lang === "ar" ? "نقطة" : "pts"}</div>
+            </div>
+            <div class="passport-counter">${t("stampsCountLabel")(getCollectedCount())}</div>
+          </div>
+
+          <div class="rewards-grid">
+            ${REWARDS_CATALOG.map((r) => {
+              const canRedeem = avail >= r.cost;
+              const diff = r.cost - avail;
+              return `
+                <div class="reward-card">
+                  <div>
+                    <div class="reward-img-wrap">
+                      <img src="${r.image}" alt="${tx(r.title)}" onerror="this.style.display='none';" />
+                      <div class="photo-fallback" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                          <rect x="3" y="4" width="18" height="16" rx="2"/>
+                          <circle cx="8.5" cy="9.5" r="1.5"/>
+                          <path d="M21 15l-5-5L5 20"/>
+                        </svg>
+                        <code>${r.image}</code>
+                      </div>
+                    </div>
+                    <div class="reward-title">${tx(r.title)}</div>
+                    <span class="reward-cost">${r.cost} ${state.lang === "ar" ? "نقطة" : "pts"}</span>
+                  </div>
+                  <button type="button" class="reward-btn" data-reward-id="${r.id}" ${canRedeem ? "" : "disabled"}>
+                    ${canRedeem ? t("redeemBtn") : t("needMorePts")(diff)}
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          ${vouchersHtml}
+        </div>
+      `;
+
+      document.getElementById("rewardsBackBtn").addEventListener("click", navigateToMap);
+      rewardsView.querySelectorAll(".reward-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const reward = REWARDS_CATALOG.find((item) => item.id === btn.dataset.rewardId);
+          if (!reward || getAvailablePoints() < reward.cost) return;
+          const code = `SAGHA-${Math.floor(1000 + Math.random() * 9000)}`;
+          const now = new Date().toLocaleString(state.lang === "ar" ? "ar-EG" : "en-US");
+          const voucher = { code, rewardId: reward.id, title: reward.title, cost: reward.cost, date: now };
+          state.vouchers.unshift(voucher);
+          saveVouchers();
+          renderStampPassport();
+          renderRewardsView();
+
+          document.getElementById("voucherItemName").textContent = tx(reward.title);
+          document.getElementById("voucherCodeDisplay").textContent = code;
+          document.getElementById("voucherTime").textContent = now;
+          document.getElementById("voucherNote").textContent = t("voucherNote");
+          voucherModal.classList.add("is-open");
+        });
+      });
+    }
+
+    function renderZoneStrip() {
+      zoneStrip.innerHTML = ZONES_DATA.map((z) => {
+        const isSel = state.selectedZoneId === z.id;
+        const done = state.explored.has(z.id);
+        return `
+          <button
+            type="button"
+            class="zone-pill ${isSel ? "is-selected" : ""}"
+            data-zone-id="${z.id}"
+            style="--zone-color:${z.color};"
+          >
+            <span class="zone-pill-dot"></span>
+            <span class="zone-pill-num">0${z.id}</span>
+            <span>${tx(z.title).split("(")[0].trim()}</span>
+            ${done ? `<span class="zone-pill-check" aria-label="Explored">✓</span>` : ""}
+          </button>
+        `;
+      }).join("");
+
+      zoneStrip.querySelectorAll(".zone-pill").forEach((pill) => {
+        pill.addEventListener("click", () => openPreview(Number(pill.dataset.zoneId)));
+      });
+    }
+
+    function renderInfoDrawer() {
+      const infoHtml = UI_STRINGS[state.lang].trailInfoItems.map((item) => `
+        <div class="info-item">
+          <h4>${item.title}</h4>
+          <p>${item.body}</p>
+        </div>
+      `).join("");
+
+      const phrasesHtml = `
+        <h3 class="phrase-section-title">${t("phrasesTitle")}</h3>
+        <p style="font-size:0.76rem; color:var(--text-secondary); margin-top:-6px;">${t("phrasesHint")}</p>
+        <div class="phrase-list">
+          ${UI_STRINGS[state.lang].quickPhrases.map((p, idx) => `
+            <button type="button" class="phrase-card" data-phrase-idx="${idx}">
+              <span class="phrase-en">${p.en}</span>
+              <span class="phrase-ar" dir="rtl">${p.ar}</span>
+              <span class="phrase-phonetic">${p.phonetic}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+
+      drawerBody.innerHTML = infoHtml + phrasesHtml;
+
+      drawerBody.querySelectorAll(".phrase-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const phrase = UI_STRINGS[state.lang].quickPhrases[Number(card.dataset.phraseIdx)];
+          if (!phrase) return;
+          document.getElementById("phraseModalAr").textContent = phrase.ar;
+          document.getElementById("phraseModalEn").textContent = phrase.en;
+          document.getElementById("phraseModalPhonetic").textContent = phrase.phonetic;
+          phraseModal.classList.add("is-open");
+        });
+      });
+    }
+
+    /* Preview Sheet */
+    function fillPreviewSheet(id) {
+      const z = getZone(id);
+      if (!z) return;
+      document.getElementById("sheetDot").style.backgroundColor = z.color;
+      document.getElementById("sheetNum").textContent = t("zoneLabel")(z.id);
+      document.getElementById("sheetBadge").textContent = tx(z.activityBadge);
+      document.getElementById("sheetTitle").textContent = tx(z.title);
+      document.getElementById("sheetRole").textContent = `${tx(z.role)} · ${tx(z.focus)}`;
+    }
+
+    function openPreview(id) {
+      state.selectedZoneId = id;
+      fillPreviewSheet(id);
+      previewSheet.classList.add("is-open");
+      sheetBackdrop.classList.add("is-open");
+      renderHotspots();
+      renderZoneStrip();
+    }
+
+    function closePreview() {
+      previewSheet.classList.remove("is-open");
+      sheetBackdrop.classList.remove("is-open");
+    }
+
+    /* Info Drawer */
+    function openInfoDrawer() {
+      infoDrawer.classList.add("is-open");
+      drawerBackdrop.classList.add("is-open");
+      document.getElementById("infoBtn").setAttribute("aria-expanded", "true");
+    }
+
+    function closeInfoDrawer() {
+      infoDrawer.classList.remove("is-open");
+      drawerBackdrop.classList.remove("is-open");
+      document.getElementById("infoBtn").setAttribute("aria-expanded", "false");
+    }
+
+    /* Detail View */
+    function renderSpecialModule(z) {
+      if (z.specialType === "zone1-gradient") {
+        return `
+          <section class="module-box">
+            <h3 class="module-title">${state.lang === "ar" ? "تدرّج تجربة المسار" : "Experience Gradient"}</h3>
+            <div class="gradient-strip">
+              ${z.gradientSteps.map((s) => `
+                <div class="grad-step">
+                  <span class="grad-step-num">${s.num}</span>
+                  <span>${tx(s.label)}</span>
+                </div>
+              `).join("")}
+            </div>
+            <div class="grad-axis">
+              <span>${state.lang === "ar" ? "هادئ / عام" : "Calm / Public"}</span>
+              <span>${state.lang === "ar" ? "نشط / إنتاج" : "Active / Production"}</span>
+            </div>
+          </section>
+        `;
+      }
+
+      if (z.specialType === "zone2-timelapse") {
+        const active = z.timelapse[state.timelapseIdx] || z.timelapse[0];
+        return `
+          <section class="module-box">
+            <h3 class="module-title">${state.lang === "ar" ? "شريط زمني تفاعلي للأمسية" : "Interactive Evening Time-Lapse"}</h3>
+            <div class="timelapse-tabs" role="tablist">
+              ${z.timelapse.map((step, i) => `
+                <button type="button" class="tl-tab ${i === state.timelapseIdx ? "is-active" : ""}" data-tl-idx="${i}" role="tab">
+                  <span class="tl-tab-time">${tx(step.time)}</span>
+                  <span class="tl-tab-name">${tx(step.label)}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="tl-panel" id="tlPanel">${tx(active.desc)}</div>
+          </section>
+        `;
+      }
+
+      if (z.specialType === "zone5-workshops") {
+        const typo = z.typologies[state.workshopTab];
+        return `
+          <section class="module-box">
+            <h3 class="module-title">${state.lang === "ar" ? "تحسينات تشغيل الممر (٣ محاور)" : "Operational Alley Fixes"}</h3>
+            <div class="fixes-grid">
+              ${z.operationalFixes.map((f) => `
+                <div class="fix-card">
+                  <h4>${tx(f.title)}</h4>
+                  <p>${tx(f.desc)}</p>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <section class="module-box">
+            <h3 class="module-title">${state.lang === "ar" ? "نماذج تطوير الورش" : "Workshop Typology Upgrade"}</h3>
+            <div class="segmented-toggle" role="tablist">
+              <button type="button" class="seg-btn ${state.workshopTab === "electroplating" ? "is-active" : ""}" data-typo="electroplating">
+                ${tx(z.typologies.electroplating.label)}
+              </button>
+              <button type="button" class="seg-btn ${state.workshopTab === "metalwork" ? "is-active" : ""}" data-typo="metalwork">
+                ${tx(z.typologies.metalwork.label)}
+              </button>
+            </div>
+            <ul class="checklist-grid">
+              ${typo.items.map((item) => `<li><span class="check-dot"></span><span>${tx(item)}</span></li>`).join("")}
+            </ul>
+          </section>
+
+          <section class="module-box">
+            <h3 class="module-title">${state.lang === "ar" ? "الإيقاع اليومي للزقاق" : "Daily Alley Rhythm"}</h3>
+            <div class="rhythm-strip">
+              ${z.rhythm.map((r) => `
+                <div class="rhythm-item">
+                  <div class="rhythm-time">${r.time}</div>
+                  <div class="rhythm-label">${tx(r.label)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      if (z.specialType === "zone7-complete") {
+        const count = getCollectedCount();
+        const total = PHOTO_COLLECTIBLES.length;
+        const allDone = count === total;
+        const missingZoneIds = [...new Set(PHOTO_COLLECTIBLES.filter((c) => !state.passport[c.id]).map((c) => c.zoneId))];
+        const missing = ZONES_DATA.filter((item) => missingZoneIds.includes(item.id));
+
+        if (allDone) {
+          return `
+            <section class="explorer-badge">
+              <div class="explorer-eyebrow">17 / 17 PHOTOS COLLECTED</div>
+              <h3>Trail Complete — Craft Explorer</h3>
+              <div class="explorer-ar" dir="rtl">مكتمل المسار — مستكشف الحِرف</div>
+              <p class="explorer-note">
+                ${state.lang === "ar"
+                  ? "اعرض هذه الشارة في مكتب فناء الأنشطة بالمنطقة ٧ للحصول على تذكارك المخصص أو ميزة حضور الورشة."
+                  : "Show this badge at the Zone 7 Activity Courtyard desk to claim your personalized souvenir or workshop perk."}
+              </p>
+              <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-secondary" id="openPostcardComplete">${t("myPostcard")}</button>
+                <button type="button" class="btn-primary" id="returnMapComplete">${t("backToMap")}</button>
+              </div>
+            </section>
+          `;
+        }
+
+        return `
+          <section class="completion-box">
+            <h3>${state.lang === "ar" ? `تم جمع ${count} / ${total} صورة` : `${count} / ${total} Photos Collected`}</h3>
+            <p>${t("missingZonesNote")}</p>
+            <div class="missing-pills">
+              ${missing.map((m) => `
+                <button type="button" class="missing-pill" data-jump-zone="${m.id}">
+                  0${m.id} · ${tx(m.title).split("(")[0].trim()}
+                </button>
+              `).join("")}
+            </div>
+            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" id="openPostcardComplete">${t("myPostcard")}</button>
+              <button type="button" class="btn-secondary" id="returnMapComplete">${t("backToMap")}</button>
+            </div>
+          </section>
+        `;
+      }
+
+      if (z.specialType === "note") {
+        return `
+          <section class="module-box">
+            <h3 class="module-title">${tx(z.noteTitle)}</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.6;">${tx(z.noteBody)}</p>
+          </section>
+        `;
+      }
+      return "";
+    }
+
+    function renderDetailView(id) {
+      const z = getZone(id);
+      if (!z) return;
+
+      const altLang = state.lang === "en" ? "ar" : "en";
+      const photoCols = z.photos.length === 3 ? "cols-3" : "cols-2";
+      const audioSrc = tx(z.audioSrc);
+      const isStamped = state.stamps.has(z.id);
+
+      detailView.innerHTML = `
+        <header class="detail-header">
+          <div class="container">
+            <div class="detail-top-nav">
+              <button type="button" class="back-link" id="detailBackTop">
+                <span>${t("backToMap")}</span>
+              </button>
+              <span class="zone-tag-badge">${tx(z.activityBadge)}</span>
+            </div>
+
+            <div class="zone-badge-row">
+              <span class="zone-num-badge" style="background-color:${z.color}; border-color:${z.color};">${t("zoneLabel")(z.id)}</span>
+              <span class="zone-tag-badge">${tx(z.tag)}</span>
+            </div>
+
+            <h1 class="detail-title">${tx(z.title)}</h1>
+            <div class="detail-title-alt">${z.title[altLang]}</div>
+            <p class="detail-subtitle">${tx(z.subtitle)}</p>
+
+            <div class="role-bar">
+              <span class="role-bar-item"><strong>${t("roleLabel")}:</strong>${tx(z.role)}</span>
+              <span class="role-bar-sep" aria-hidden="true">|</span>
+              <span class="role-bar-item"><strong>${t("focusLabel")}:</strong>${tx(z.focus)}</span>
+            </div>
+
+            <!-- 15-Second Audio Story Bar -->
+            <div class="audio-bar" id="zoneAudioBar">
+              <button type="button" class="audio-play-btn" id="audioPlayBtn" aria-label="${t("audioTitle")}">
+                <svg id="audioIconPlay" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+                <svg id="audioIconPause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none;" aria-hidden="true">
+                  <path d="M6 5h4v14H6zM14 5h4v14h-4z"/>
+                </svg>
+              </button>
+              <div class="audio-meta">
+                <div class="audio-title-row">
+                  <span>${t("audioTitle")}</span>
+                  <span class="audio-duration" id="audioDuration">0:15</span>
+                </div>
+                <div class="audio-track">
+                  <div class="audio-fill" id="audioFill"></div>
+                </div>
+                <div class="audio-status" id="audioStatus" style="display:none;"></div>
+              </div>
+              <audio id="zoneAudioEl" preload="none" src="${audioSrc}"></audio>
+            </div>
+          </div>
+        </header>
+
+        <div class="container detail-body">
+          <!-- Photo Showcase -->
+          <section class="photo-grid ${photoCols}">
+            ${z.photos.map((p) => `
+              <figure class="photo-card">
+                <div class="photo-frame">
+                  <img src="${p.src}" alt="${tx(p.caption)}" onerror="this.style.display='none';" />
+                  <div class="photo-fallback" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                      <rect x="3" y="4" width="18" height="16" rx="2"/>
+                      <circle cx="8.5" cy="9.5" r="1.5"/>
+                      <path d="M21 15l-5-5L5 20"/>
+                    </svg>
+                    <code>${p.src}</code>
+                  </div>
+                </div>
+                <figcaption class="photo-caption">${tx(p.caption)}</figcaption>
+              </figure>
+            `).join("")}
+          </section>
+
+          <!-- Passport Hunt: Snap & Earn Photo Collectibles -->
+          <section class="spot-card" aria-label="${t("huntEyebrow")}">
+            <div class="spot-eyebrow">${t("huntEyebrow")}</div>
+            ${(() => {
+              const items = PHOTO_COLLECTIBLES.filter((c) => c.zoneId === z.id);
+              const colsCls = items.length === 3 ? "cols-3" : "";
+              return `<div class="hunt-grid ${colsCls}">
+                ${items.map((c) => {
+                  const thumb = state.passport[c.id];
+                  return `
+                    <div class="hunt-card ${thumb ? "is-collected" : ""}">
+                      ${thumb ? `<div class="hunt-thumb-wrap"><img src="${thumb}" alt="${tx(c.title)}" /><span class="hunt-seal">${t("collectedSeal")}</span></div>` : ""}
+                      <div class="hunt-body">
+                        <div class="hunt-head">
+                          <div class="hunt-title">${tx(c.title)}</div>
+                          <span class="hunt-pts">+${c.pts} ${state.lang === "ar" ? "ن" : "pts"}</span>
+                        </div>
+                        <div class="hunt-actions">
+                          <label class="hunt-upload-label">
+                            <input type="file" accept="image/*" capture="environment" class="sr-only hunt-file-input" data-collectible-id="${c.id}" />
+                            <span>${thumb ? t("retakePhoto") : t("uploadPhoto")}</span>
+                          </label>
+                          ${thumb ? `<button type="button" class="hunt-remove-btn" data-remove-id="${c.id}">${t("removePhoto")}</button>` : ""}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>`;
+            })()}
+          </section>
+
+          <!-- Tailored Interactive / Editorial Module -->
+          ${renderSpecialModule(z)}
+
+          <!-- Artisan & Zone Video Slot -->
+          <section class="module-box">
+            <h3 class="module-title">${tx(z.videoTitle)}</h3>
+            <div class="video-frame">
+              <video id="zoneVideoEl" controls playsinline preload="metadata" src="${z.videoSrc}"></video>
+              <div class="photo-fallback" id="zoneVideoFallback" style="display:none;" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/>
+                  <path d="M10 9l5 3-5 3V9z"/>
+                </svg>
+                <span>${t("videoMissing")(z.videoSrc)}</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Step-by-Step Walking Footer -->
+        <nav class="detail-footer" aria-label="Zone navigation">
+          <div class="detail-footer-inner">
+            <button type="button" class="step-btn" id="prevZoneBtn" ${z.id === 1 ? "disabled" : ""}>
+              ${t("prevZone")}
+            </button>
+            <button type="button" class="step-btn" id="midMapBtn">
+              ${t("backToMap")}
+            </button>
+            <button type="button" class="step-btn is-primary" id="nextZoneBtn" ${z.id === 7 ? "disabled" : ""}>
+              ${t("nextZone")}
+            </button>
+          </div>
+        </nav>
+      `;
+
+      // Bind detail interactions
+      document.getElementById("detailBackTop").addEventListener("click", navigateToMap);
+      document.getElementById("midMapBtn").addEventListener("click", navigateToMap);
+      document.getElementById("prevZoneBtn").addEventListener("click", () => {
+        if (z.id > 1) navigateToZone(z.id - 1);
+      });
+      document.getElementById("nextZoneBtn").addEventListener("click", () => {
+        if (z.id < 7) navigateToZone(z.id + 1);
+      });
+
+      const returnBtn = document.getElementById("returnMapComplete");
+      if (returnBtn) returnBtn.addEventListener("click", navigateToMap);
+
+      const postcardCompleteBtn = document.getElementById("openPostcardComplete");
+      if (postcardCompleteBtn) postcardCompleteBtn.addEventListener("click", navigateToPostcard);
+
+      const videoEl = document.getElementById("zoneVideoEl");
+      const videoFallback = document.getElementById("zoneVideoFallback");
+      if (videoEl && videoFallback) {
+        videoEl.addEventListener("error", () => {
+          videoEl.style.display = "none";
+          videoFallback.style.display = "flex";
+        });
+      }
+
+      detailView.querySelectorAll(".missing-pill").forEach((pill) => {
+        pill.addEventListener("click", () => navigateToZone(Number(pill.dataset.jumpZone)));
+      });
+
+      // Photo-Upload Collectibles ("Snap & Earn")
+      detailView.querySelectorAll(".hunt-file-input").forEach((input) => {
+        input.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const cid = input.dataset.collectibleId;
+          compressImageToDataUrl(file, (dataUrl) => {
+            state.passport[cid] = dataUrl;
+            savePassport();
+            renderStampPassport();
+            renderDetailView(z.id);
+          });
+        });
+      });
+
+      detailView.querySelectorAll(".hunt-remove-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          delete state.passport[btn.dataset.removeId];
+          savePassport();
+          renderStampPassport();
+          renderDetailView(z.id);
+        });
+      });
+
+      // 15-Second Audio Story controls with graceful missing-file fallback
+      const audioEl = document.getElementById("zoneAudioEl");
+      const audioPlayBtn = document.getElementById("audioPlayBtn");
+      const audioFill = document.getElementById("audioFill");
+      const audioDuration = document.getElementById("audioDuration");
+      const audioStatus = document.getElementById("audioStatus");
+      const iconPlay = document.getElementById("audioIconPlay");
+      const iconPause = document.getElementById("audioIconPause");
+
+      if (audioEl && audioPlayBtn) {
+        const showMissing = () => {
+          iconPlay.style.display = "block";
+          iconPause.style.display = "none";
+          audioStatus.style.display = "block";
+          audioStatus.innerHTML = t("audioMissing")(`<code>${audioSrc}</code>`);
+        };
+
+        audioEl.addEventListener("error", showMissing);
+        audioEl.addEventListener("timeupdate", () => {
+          const pct = audioEl.duration ? (audioEl.currentTime / audioEl.duration) * 100 : 0;
+          audioFill.style.width = `${Math.min(100, pct)}%`;
+          const secs = Math.floor(audioEl.currentTime);
+          audioDuration.textContent = `0:${secs < 10 ? "0" : ""}${secs} / 0:15`;
+        });
+        audioEl.addEventListener("ended", () => {
+          iconPlay.style.display = "block";
+          iconPause.style.display = "none";
+          audioFill.style.width = "0%";
+          audioDuration.textContent = "0:15";
+        });
+
+        audioPlayBtn.addEventListener("click", () => {
+          audioStatus.style.display = "none";
+          if (audioEl.paused) {
+            const p = audioEl.play();
+            if (p && typeof p.then === "function") {
+              p.then(() => {
+                iconPlay.style.display = "none";
+                iconPause.style.display = "block";
+              }).catch(showMissing);
+            }
+          } else {
+            audioEl.pause();
+            iconPlay.style.display = "block";
+            iconPause.style.display = "none";
+          }
+        });
+      }
+
+      detailView.querySelectorAll(".tl-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.timelapseIdx = Number(btn.dataset.tlIdx);
+          renderDetailView(z.id);
+        });
+      });
+
+      detailView.querySelectorAll(".seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.workshopTab = btn.dataset.typo;
+          renderDetailView(z.id);
+        });
+      });
+    }
+
+    /* =====================================================================
+       7B. MY POSTCARD COLLAGE (#postcard) — 1080×1350 PNG Canvas
+       ===================================================================== */
+    function renderPostcardView() {
+      const count = getCollectedCount();
+      const earned = getEarnedPoints();
+
+      postcardView.innerHTML = `
+        <div class="container">
+          <div style="margin-bottom:14px;">
+            <button type="button" class="back-link" id="postcardBackBtn">${t("backToMap")}</button>
+          </div>
+          <h1 class="detail-title">${t("postcardTitle")}</h1>
+          <p class="detail-subtitle">${t("postcardSub")}</p>
+
+          <div class="postcard-canvas-wrap">
+            <canvas id="postcardCanvas" width="1080" height="1350"></canvas>
+          </div>
+
+          <div class="postcard-actions">
+            <button type="button" class="btn-primary" id="downloadPostcardBtn">${t("downloadPostcard")}</button>
+            <button type="button" class="btn-secondary" id="postcardMapBtn2">${t("backToMap")}</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("postcardBackBtn").addEventListener("click", navigateToMap);
+      document.getElementById("postcardMapBtn2").addEventListener("click", navigateToMap);
+
+      const canvas = document.getElementById("postcardCanvas");
+      const ctx = canvas.getContext("2d");
+
+      // Background & double maroon/brass hairline borders
+      ctx.fillStyle = "#fbf8f2";
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      ctx.strokeStyle = "#5a1e18";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(28, 28, 1024, 1294);
+      ctx.strokeStyle = "#9c7a44";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(44, 44, 992, 1262);
+
+      // Subtle 8-point star corner accents
+      const drawCornerStar = (cx, cy) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.strokeStyle = "rgba(90, 30, 24, 0.25)";
+        ctx.lineWidth = 1.8;
+        for (let i = 0; i < 2; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI) / 4);
+          ctx.strokeRect(-14, -14, 28, 28);
+          ctx.restore();
+        }
+        ctx.restore();
+      };
+      drawCornerStar(74, 74);
+      drawCornerStar(1006, 74);
+      drawCornerStar(74, 1276);
+      drawCornerStar(1006, 1276);
+
+      // Header text
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#5a1e18";
+      ctx.font = "700 40px Georgia, serif";
+      ctx.fillText("Al-Sagha & Al-Muizz Street Heritage Trail", 540, 120);
+      ctx.fillStyle = "#9c7a44";
+      ctx.font = "700 32px Georgia, serif";
+      ctx.fillText("مسار تراث الصاغة والمعز", 540, 166);
+
+      const dateStr = new Date().toLocaleDateString(state.lang === "ar" ? "ar-EG" : "en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+      ctx.fillStyle = "#5a4e46";
+      ctx.font = "500 22px Inter, sans-serif";
+      ctx.fillText(`${dateStr}  ·  ${count} / 17 Collected  ·  ${earned} pts`, 540, 210);
+
+      // 3×6 clean collage grid for up to 17 collectibles + 1 emblem tile
+      const cols = 3;
+      const gap = 20;
+      const gridX = 80;
+      const gridY = 250;
+      const cellW = Math.floor((1080 - gridX * 2 - gap * (cols - 1)) / cols);
+      const cellH = 148;
+
+      PHOTO_COLLECTIBLES.forEach((c, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const x = gridX + col * (cellW + gap);
+        const y = gridY + row * (cellH + gap);
+
+        ctx.fillStyle = "#f2ede4";
+        ctx.fillRect(x, y, cellW, cellH);
+        ctx.strokeStyle = "#d8cec0";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, cellW, cellH);
+
+        const dataUrl = state.passport[c.id];
+        if (dataUrl) {
+          const img = new Image();
+          img.onload = () => {
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(x, y, cellW, cellH);
+            ctx.clip();
+            const scale = Math.max(cellW / img.width, cellH / img.height);
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+            ctx.drawImage(img, x + (cellW - dw) / 2, y + (cellH - dh) / 2, dw, dh);
+            ctx.restore();
+            ctx.strokeStyle = "#5a1e18";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, cellW, cellH);
+          };
+          img.src = dataUrl;
+        } else {
+          ctx.fillStyle = "#7e7166";
+          ctx.font = "600 18px Inter, sans-serif";
+          ctx.fillText(`0${c.zoneId}`, x + cellW / 2, y + cellH / 2 + 6);
+        }
+      });
+
+      // 18th summary tile
+      const sumX = gridX + 2 * (cellW + gap);
+      const sumY = gridY + 5 * (cellH + gap);
+      ctx.fillStyle = "#5a1e18";
+      ctx.fillRect(sumX, sumY, cellW, cellH);
+      ctx.fillStyle = "#fbf8f2";
+      ctx.font = "700 32px Georgia, serif";
+      ctx.fillText(`${count}/17`, sumX + cellW / 2, sumY + cellH / 2 - 4);
+      ctx.fillStyle = "#ecd4a8";
+      ctx.font = "600 18px Inter, sans-serif";
+      ctx.fillText(`${earned} PTS`, sumX + cellW / 2, sumY + cellH / 2 + 28);
+
+      // Footer colophon
+      ctx.fillStyle = "#7e7166";
+      ctx.font = "500 20px Georgia, serif";
+      ctx.fillText("Historic Cairo, Egypt", 540, 1284);
+
+      document.getElementById("downloadPostcardBtn").addEventListener("click", () => {
+        const link = document.createElement("a");
+        link.download = "al-sagha-heritage-postcard.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
+    }
+
+    /* =====================================================================
+       8. HASH ROUTING (Supports QR Plaque Deep Links like #zone-1)
+       ===================================================================== */
+    function navigateToZone(id) {
+      closePreview();
+      state.viewMode = "zone";
+      state.activeZoneId = id;
+      state.selectedZoneId = id;
+      state.explored.add(id);
+      saveExplored();
+      exploredCounter.textContent = t("exploredLabel")(state.explored.size);
+
+      if (window.location.hash !== `#zone-${id}`) {
+        window.location.hash = `zone-${id}`;
+      }
+      mapView.classList.remove("is-active");
+      rewardsView.classList.remove("is-active");
+      postcardView.classList.remove("is-active");
+      detailView.classList.add("is-active");
+      renderDetailView(id);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function navigateToRewards() {
+      closePreview();
+      state.viewMode = "rewards";
+      state.activeZoneId = null;
+      if (window.location.hash !== "#rewards") {
+        window.location.hash = "rewards";
+      }
+      mapView.classList.remove("is-active");
+      detailView.classList.remove("is-active");
+      postcardView.classList.remove("is-active");
+      rewardsView.classList.add("is-active");
+      renderRewardsView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function navigateToPostcard() {
+      closePreview();
+      state.viewMode = "postcard";
+      state.activeZoneId = null;
+      if (window.location.hash !== "#postcard") {
+        window.location.hash = "postcard";
+      }
+      mapView.classList.remove("is-active");
+      detailView.classList.remove("is-active");
+      rewardsView.classList.remove("is-active");
+      postcardView.classList.add("is-active");
+      renderPostcardView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function navigateToMap() {
+      closePreview();
+      state.viewMode = "map";
+      state.activeZoneId = null;
+      if (window.location.hash && window.location.hash !== "#map") {
+        window.location.hash = "map";
+      }
+      detailView.classList.remove("is-active");
+      rewardsView.classList.remove("is-active");
+      postcardView.classList.remove("is-active");
+      mapView.classList.add("is-active");
+      renderLiveStatus();
+      renderHotspots();
+      renderZoneStrip();
+      renderStampPassport();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function handleHashChange() {
+      if (window.location.hash === "#rewards") {
+        navigateToRewards();
+        return;
+      }
+      if (window.location.hash === "#postcard") {
+        navigateToPostcard();
+        return;
+      }
+      const match = window.location.hash.match(/^#zone-([1-7])$/);
+      if (match) {
+        navigateToZone(Number(match[1]));
+      } else {
+        state.viewMode = "map";
+        state.activeZoneId = null;
+        detailView.classList.remove("is-active");
+        rewardsView.classList.remove("is-active");
+        postcardView.classList.remove("is-active");
+        mapView.classList.add("is-active");
+      }
+    }
+
+    /* =====================================================================
+       9. GLOBAL EVENT LISTENERS & INIT
+       ===================================================================== */
+    document.getElementById("brandHome").addEventListener("click", (e) => {
+      e.preventDefault();
+      navigateToMap();
+    });
+
+    document.getElementById("topPointsBtn").addEventListener("click", navigateToRewards);
+    document.getElementById("openRewardsBtn").addEventListener("click", navigateToRewards);
+    document.getElementById("openPostcardBtn").addEventListener("click", navigateToPostcard);
+
+    modeDayBtn.addEventListener("click", () => {
+      state.timeMode = "day";
+      renderLiveStatus();
+      renderHotspots();
+    });
+    modeEveningBtn.addEventListener("click", () => {
+      state.timeMode = "evening";
+      renderLiveStatus();
+      renderHotspots();
+    });
+    document.getElementById("closeVoucherModal").addEventListener("click", () => {
+      voucherModal.classList.remove("is-open");
+    });
+    voucherModal.addEventListener("click", (e) => {
+      if (e.target === voucherModal) voucherModal.classList.remove("is-open");
+    });
+
+    document.getElementById("startJourneyBtn").addEventListener("click", () => navigateToZone(1));
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      state.lang = state.lang === "en" ? "ar" : "en";
+      applyLanguage();
+    });
+
+    document.getElementById("infoBtn").addEventListener("click", openInfoDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeInfoDrawer);
+    drawerBackdrop.addEventListener("click", closeInfoDrawer);
+
+    document.getElementById("closePhraseModal").addEventListener("click", () => {
+      phraseModal.classList.remove("is-open");
+    });
+    phraseModal.addEventListener("click", (e) => {
+      if (e.target === phraseModal) phraseModal.classList.remove("is-open");
+    });
+
+    document.getElementById("closeSheetBtn").addEventListener("click", closePreview);
+    sheetBackdrop.addEventListener("click", closePreview);
+
+    document.getElementById("sheetExploreBtn").addEventListener("click", () => {
+      if (state.selectedZoneId) navigateToZone(state.selectedZoneId);
+    });
+
+    document.getElementById("sheetNextBtn").addEventListener("click", () => {
+      if (!state.selectedZoneId) return;
+      const next = state.selectedZoneId < 7 ? state.selectedZoneId + 1 : 1;
+      openPreview(next);
+    });
+
+    debugToggle.addEventListener("click", () => {
+      state.debugHotspots = !state.debugHotspots;
+      debugToggle.classList.toggle("is-on", state.debugHotspots);
+      debugReadout.classList.toggle("is-visible", state.debugHotspots);
+      renderHotspots();
+    });
+
+    window.addEventListener("hashchange", handleHashChange);
+
+    // Boot
+    applyLanguage();
+    handleHashChange();
+  </script>
+</body>
+</html>
